@@ -140,3 +140,18 @@ footer{background:#081a2c}
 @media(prefers-reduced-motion:reduce){
  .product-card,.step-card,.product-image,.btn{transition:none!important}
 }
+
+
+/* Final polish: catalog detail action and steps section */
+.how-section{background:#f7f9fc}
+.product-details-btn{
+  display:block;width:100%;margin-top:13px;
+  border:1px solid #e2ebf2;background:#f7fafc;
+  color:#244765;font-size:10px;font-weight:700;
+  cursor:pointer;transition:background .2s,border-color .2s,color .2s;
+}
+.product-details-btn:hover{background:#eaf4fb;border-color:#b9d9ef;color:#087cc5}
+.product-details-btn:focus-visible{outline:3px solid #42aef2;outline-offset:3px}
+@media(max-width:680px){
+  .product-details-btn{font-size:9px;padding:9px 6px}
+}
