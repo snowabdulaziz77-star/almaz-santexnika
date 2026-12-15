@@ -12,7 +12,15 @@ const CATALOG = {
   5: { name: "Vanna uchun kran", price: 375000 },
   6: { name: "Dush shlangi va aksessuar", price: 78000 },
   7: { name: "Minimalist rakvina", price: 610000 },
-  8: { name: "Santexnika ulash moslamasi", price: 45000 }
+  8: { name: "Santexnika ulash moslamasi", price: 45000 },
+  9: { name: "Oshxona uchun ixcham kran", price: 315000 },
+  10: { name: "Dush kallagi — zamonaviy", price: 185000 },
+  11: { name: "Dush ustuni komplekti", price: 520000 },
+  12: { name: "Rakvina sifoni", price: 68000 },
+  13: { name: "Rakvina uchun aralashtirgich", price: 245000 },
+  14: { name: "Suv quvuri ulash burchagi", price: 25000 },
+  15: { name: "Quvur uchun ulash muftasi", price: 18000 },
+  16: { name: "Santexnika montaj aksessuari", price: 35000 }
 };
 const STATUSES = new Set(["new", "confirmed", "preparing", "completed", "cancelled"]);
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
