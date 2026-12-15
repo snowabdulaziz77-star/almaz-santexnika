@@ -6,7 +6,15 @@ const products=[
 {id:5,name:"Vanna uchun kran",category:"Kranlar",price:375000,tag:"Yangi",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80"},
 {id:6,name:"Dush shlangi va aksessuar",category:"Aksessuarlar",price:78000,tag:"",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
 {id:7,name:"Minimalist rakvina",category:"Rakvina",price:610000,tag:"",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80"},
-{id:8,name:"Santexnika ulash moslamasi",category:"Aksessuarlar",price:45000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"}
+{id:8,name:"Santexnika ulash moslamasi",category:"Aksessuarlar",price:45000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"},
+{id:9,name:"Oshxona uchun ixcham kran",category:"Kranlar",price:315000,tag:"Yangi",image:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80"},
+{id:10,name:"Dush kallagi — zamonaviy",category:"Dush tizimlari",price:185000,tag:"Tanlov",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
+{id:11,name:"Dush ustuni komplekti",category:"Dush tizimlari",price:520000,tag:"",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80"},
+{id:12,name:"Rakvina sifoni",category:"Rakvina",price:68000,tag:"",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
+{id:13,name:"Rakvina uchun aralashtirgich",category:"Rakvina",price:245000,tag:"Ommabop",image:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80"},
+{id:14,name:"Suv quvuri ulash burchagi",category:"Quvurlar",price:25000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"},
+{id:15,name:"Quvur uchun ulash muftasi",category:"Quvurlar",price:18000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"},
+{id:16,name:"Santexnika montaj aksessuari",category:"Aksessuarlar",price:35000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"}
 ];
 function readSaved(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 const savedCart=readSaved("almasantexnika_cart",[]);
