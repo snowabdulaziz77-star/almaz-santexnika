@@ -1,13 +1,13 @@
 const products=[
 {id:1,name:"Zamonaviy oshxona krani",category:"Kranlar",price:285000,tag:"",image:"https://www.creavit.com.tr/media/zoweqwzi/lu1500.jpg"},
-{id:2,name:"Dush komplekti — Classic",category:"Dush tizimlari",price:420000,tag:"",image:"https://cdn.27.ua/sc--media--prod/default/f8/9c/f2/f89cf26c-e073-4908-b71c-1fd9c2b34f3e.jpg"},
-{id:3,name:"Oq rangli rakvina",category:"Rakvina",price:560000,tag:"",image:"https://www.bathroom-house.co.uk/media/catalog/product/cache/1/image/1800x/040ec09b1e35df139433887a97daa66f/c/b/cbm313-nuie-hudson-reed-600mm-compact-ceramic-basin-bathroom-house-co-1_1.jpg"},
+{id:2,name:"Dush komplekti — Classic",category:"Dush tizimlari",price:420000,tag:"",image:"https://www.aguacanada.com/cdn/shop/files/VIANCA_grande.jpg?v=1755185339"},
+{id:3,name:"Oq rangli rakvina",category:"Rakvina",price:560000,tag:"",image:"https://image.made-in-china.com/2f0j00UJzVIDRdnyue/Bathroom-Sink-Ceramic-Wash-Basin-China-Manufacturer-Art-Basin-White-Sanitary-Ware.jpg"},
 {id:4,name:"Suv quvuri to‘plami",category:"Quvurlar",price:95000,tag:"",image:"https://dandomanufacturing.com/storage/products/2026/05/k2DQcRHqvDjGBnfDDV5SmWTYKiUt.png"},
 {id:5,name:"Vanna uchun kran",category:"Kranlar",price:375000,tag:"",image:"https://www.deltafaucet.com/dw/image/v2/BFJJ_PRD/on/demandware.static/-/Sites-delta-master-catalog/default/dw5fc5a5c2/images/large/19730LF-B1.png?sh=560&sm=fit&sw=560"},
 {id:6,name:"Dush shlangi va aksessuar",category:"Aksessuarlar",price:78000,tag:"",image:"https://images.emero.de/products/for/568x568/fortis-brauseset-mit-armatur-handbrause-mit-1-strahlart-brausestange-brauseschlauch-chrom--for-8451100pc-50129ttpc-53162150pc-15505pc_0.jpg"},
 {id:7,name:"Minimalist rakvina",category:"Rakvina",price:610000,tag:"",image:"https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMTRfcGhvdG9fb2ZfYmF0aHJvb21fYmFzaW4zZF9yZWFsaXN0aWNfaXNvbGF0ZWRfb19iMTM2YzZmNC02NGI4LTQ5ZWItOTEwYS00YzgyZmRiYjQzM2VfMi5qcGc.jpg"},
-{id:8,name:"Santexnika ulash moslamasi",category:"Aksessuarlar",price:45000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:9,name:"Oshxona uchun ixcham kran",category:"Kranlar",price:315000,tag:"",image:"https://erasantehniki.com/content/images/42/1563x1563l80mc0/35948800681984.png"},
+{id:8,name:"Santexnika ulash moslamasi",category:"Aksessuarlar",price:45000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:9,name:"Oshxona uchun ixcham kran",category:"Kranlar",price:315000,tag:"",image:"https://images.pexels.com/photos/36446634/pexels-photo-36446634.jpeg"},
 {id:10,name:"Dush kallagi — zamonaviy",category:"Dush tizimlari",price:185000,tag:"",image:"https://webassets.silvan.dk/resources/Images/9844475_02_Large.jpg"},
 {id:11,name:"Dush ustuni komplekti",category:"Dush tizimlari",price:520000,tag:"",image:"https://m.media-amazon.com/images/I/51udCegXKEL.jpg"},
 {id:12,name:"Rakvina sifoni",category:"Sifonlar",price:68000,tag:"",image:"https://hamat.co.il/uploads/product_images/549-image.jpg"},
@@ -16,7 +16,7 @@ const products=[
 {id:15,name:"Quvur uchun ulash muftasi",category:"Quvurlar",price:18000,tag:"",image:"https://image.made-in-china.com/202f0j00tUucHgZdhpqF/Factory-Price-PPR-PP-PVC-Pipe-and-Fittings-for-Water-Supply-Full-Size-20-160mm-High-Quality-PPR-Pipe-Fittings-PPR-Tube-Building-Material.webp"},
 {id:16,name:"Santexnika montaj aksessuari",category:"Montaj materiallari",price:35000,tag:"",image:"https://www.slov-aqua.eu/user/categories/orig/tesniaci_material_a_spony.jpg"},
 {id:17,name:"Dush uchun termostatli aralashtirgich",category:"Kranlar",price:465000,tag:"",image:"https://images.pexels.com/photos/36446634/pexels-photo-36446634.jpeg?cs=srgb&dl=pexels-navlakha-36446634.jpg&fm=jpg"},
-{id:18,name:"Devorga o‘rnatiladigan vanna krani",category:"Kranlar",price:395000,tag:"",image:"https://erasantehniki.com/content/images/42/1563x1563l80mc0/35948800681984.png"},
+{id:18,name:"Devorga o‘rnatiladigan vanna krani",category:"Kranlar",price:395000,tag:"",image:"https://images.pexels.com/photos/36446634/pexels-photo-36446634.jpeg"},
 {id:19,name:"Sensorli qo‘l yuvish krani",category:"Kranlar",price:690000,tag:"",image:"https://www.deltafaucet.com/dw/image/v2/BFJJ_PRD/on/demandware.static/-/Sites-delta-master-catalog/default/dw5fc5a5c2/images/large/19730LF-B1.png?sh=560&sm=fit&sw=560"},
 {id:20,name:"Ikki tutqichli oshxona krani",category:"Kranlar",price:220000,tag:"",image:"https://images.pexels.com/photos/36446634/pexels-photo-36446634.jpeg?cs=srgb&dl=pexels-navlakha-36446634.jpg&fm=jpg"},
 {id:21,name:"Dush kabinasi uchun kran",category:"Kranlar",price:355000,tag:"",image:"https://images.emero.de/products/for/568x568/fortis-brauseset-mit-armatur-handbrause-mit-1-strahlart-brausestange-brauseschlauch-chrom--for-8451100pc-50129ttpc-53162150pc-15505pc_0.jpg"},
@@ -27,7 +27,7 @@ const products=[
 {id:26,name:"Dush kabinasi komplekti",category:"Dush tizimlari",price:1250000,tag:"",image:"https://webassets.silvan.dk/resources/Images/9844475_02_Large.jpg"},
 {id:27,name:"Oshxona uchun zanglamas po‘lat rakvina",category:"Rakvina",price:480000,tag:"",image:"https://media.bad.no/cdn/shop/products/intra-omnia-600-sf-kjokkenvask-intra-kjokkenvask-ah-6320004-34355693584583.jpg?quality=65&v=1654714240&width=1920"},
 {id:28,name:"Rakvina ustuni",category:"Rakvina",price:275000,tag:"",image:"https://media.jtatkinson.co.uk/ik/pkas365_1"},
-{id:29,name:"Rakvina uchun oyoq",category:"Rakvina",price:165000,tag:"",image:"https://media.jtatkinson.co.uk/ik/pkas365_1"},
+{id:29,name:"Rakvina uchun oyoq",category:"Rakvina",price:165000,tag:"",image:"https://image.made-in-china.com/2f0j00UJzVIDRdnyue/Bathroom-Sink-Ceramic-Wash-Basin-China-Manufacturer-Art-Basin-White-Sanitary-Ware.jpg"},
 {id:30,name:"Rakvina kronshteyni",category:"Rakvina",price:55000,tag:"",image:"https://www.bathroom-house.co.uk/media/catalog/product/cache/1/image/1800x/040ec09b1e35df139433887a97daa66f/c/b/cbm313-nuie-hudson-reed-600mm-compact-ceramic-basin-bathroom-house-co-1_1.jpg"},
 {id:31,name:"Rakvina chiqish qopqog‘i",category:"Rakvina",price:35000,tag:"",image:"https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA4L3Jhd3BpeGVsb2ZmaWNlMTRfcGhvdG9fb2ZfYmF0aHJvb21fYmFzaW4zZF9yZWFsaXN0aWNfaXNvbGF0ZWRfb19iMTM2YzZmNC02NGI4LTQ5ZWItOTEwYS00YzgyZmRiYjQzM2VfMi5qcGc.jpg"},
 {id:32,name:"Polga o‘rnatiladigan unitaz",category:"Unitazlar",price:950000,tag:"",image:"https://kehu02.grofrom.com/www.anyisanitaryware.com/3fbe2cab6c30ef02afd26698b976f709.jpg"},
@@ -36,16 +36,16 @@ const products=[
 {id:35,name:"Unitaz o‘rindig‘i",category:"Unitazlar",price:125000,tag:"",image:"https://images.pexels.com/photos/30547730/pexels-photo-30547730.jpeg?cs=srgb&dl=pexels-magica-production-2148564841-30547730.jpg&fm=jpg"},
 {id:36,name:"Unitaz uchun armatura",category:"Unitazlar",price:145000,tag:"",image:"https://cdn.awsli.com.br/2500x2500/2626/2626073/produto/22651805954875f77e7.jpg"},
 {id:37,name:"Akril vanna",category:"Vannalar",price:1850000,tag:"",image:"https://karbin.pl/userdata/public/gfx/138/Wanna-wolnostojaca-akrylowa-Karbin---Chrom-Przelew-170x75x58-K-SEP19.jpg"},
-{id:38,name:"Vanna sifoni komplekti",category:"Vannalar",price:115000,tag:"",image:"https://cdn.vseinstrumenti.ru/images/goods/santehnicheskoe-oborudovanie/sanfayans/15117502/1000x1000/173793334.jpg"},
+{id:38,name:"Vanna sifoni komplekti",category:"Vannalar",price:115000,tag:"",image:"https://static.tildacdn.com/tild3432-3237-4032-a437-393361626666/B40059.png"},
 {id:39,name:"Vanna oyoqlari to‘plami",category:"Vannalar",price:95000,tag:"",image:"https://cdn.vseinstrumenti.ru/images/goods/santehnicheskoe-oborudovanie/sanfayans/15117502/1000x1000/173793334.jpg"},
-{id:40,name:"Vanna uchun ekran",category:"Vannalar",price:380000,tag:"",image:"https://karbin.pl/userdata/public/gfx/138/Wanna-wolnostojaca-akrylowa-Karbin---Chrom-Przelew-170x75x58-K-SEP19.jpg"},
-{id:41,name:"PPR burchak 90°",category:"Fitinglar",price:8000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:42,name:"PPR troynik",category:"Fitinglar",price:12000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:43,name:"PPR mufta",category:"Fitinglar",price:7000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:44,name:"PPR tashqi rezbali adapter",category:"Fitinglar",price:18000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:45,name:"PPR ichki rezbali adapter",category:"Fitinglar",price:19000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:46,name:"PPR kran",category:"Fitinglar",price:65000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
-{id:47,name:"Metall-plastik quvur fittingi",category:"Fitinglar",price:22000,tag:"",image:"https://image.made-in-china.com/2f0j00tdpEYRKbOerq/Plastic-Pipe-Fittings-PPR-Pipe-Fitting-for-Project-Pn25.webp"},
+{id:40,name:"Vanna uchun ekran",category:"Vannalar",price:380000,tag:"",image:"https://images.thdstatic.com/productImages/30170fa8-7e45-490c-ac39-b87122b4825b/svn/white-vanityfus-freestanding-tubs-vf-bf13121-64_600.jpg"},
+{id:41,name:"PPR burchak 90°",category:"Fitinglar",price:8000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:42,name:"PPR troynik",category:"Fitinglar",price:12000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:43,name:"PPR mufta",category:"Fitinglar",price:7000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:44,name:"PPR tashqi rezbali adapter",category:"Fitinglar",price:18000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:45,name:"PPR ichki rezbali adapter",category:"Fitinglar",price:19000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:46,name:"PPR kran",category:"Fitinglar",price:65000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
+{id:47,name:"Metall-plastik quvur fittingi",category:"Fitinglar",price:22000,tag:"",image:"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg"},
 {id:48,name:"Oshxona rakvinasi sifoni",category:"Sifonlar",price:58000,tag:"",image:"https://static.toom.de/produkte/bilder/10413574/10413574_01.png"},
 {id:49,name:"Ikki kosali rakvina sifoni",category:"Sifonlar",price:85000,tag:"",image:"https://static.toom.de/produkte/bilder/10413574/10413574_01.png"},
 {id:50,name:"Gofra sifon",category:"Sifonlar",price:32000,tag:"",image:"https://goods-photos.static1-sima-land.com/items/921974/0/1600.jpg?v=1734066151"},
@@ -58,7 +58,7 @@ const products=[
 {id:57,name:"Filtr kartriji",category:"Filtrlar",price:65000,tag:"",image:"https://pictures.aqva.fi/0/1/original/6499.webp"},
 {id:58,name:"Radiator krani",category:"Isitish",price:85000,tag:"",image:"https://feniks-trade.ru/image/cache/catalog/klapan/4/radiatornyj-klapan-ventil-ruchnoj-regulirovki-varmega-vm10101-1-2-vr-nr-pryamoj-296046723-1000x1000.jpg"},
 {id:59,name:"Radiator ulash komplekti",category:"Isitish",price:145000,tag:"",image:"https://cdn.27.ua/sc--media--prod/default/32/aa/c0/32aac0b2-3463-44d1-a0b1-c9b78f627844.jpg"},
-{id:60,name:"Pol isitish kollektor bloki",category:"Isitish",price:1250000,tag:"",image:"https://image.made-in-china.com/202f0j00JYZbWtPRIGuQ/Stainless-Steel-Manifold-Plumbing-Under-Floor-Heating-System-Water-Manifolds.webp"},
+{id:60,name:"Pol isitish kollektor bloki",category:"Isitish",price:1250000,tag:"",image:"https://cdn.manomano.com/images/images_products/38212111/P/159118194_1.jpg"},
 {id:61,name:"PPR quvur 20 mm",category:"Quvurlar",price:18000,tag:"",image:"https://dandomanufacturing.com/storage/products/2026/05/k2DQcRHqvDjGBnfDDV5SmWTYKiUt.png"},
 {id:62,name:"PPR quvur 25 mm",category:"Quvurlar",price:26000,tag:"",image:"https://www.hailigd.com/upfile/pvc-drainage-pipe%20%281%29575.webp"},
 {id:63,name:"Kanalizatsiya quvuri 50 mm",category:"Quvurlar",price:42000,tag:"",image:"https://image.made-in-china.com/202f0j00tUucHgZdhpqF/Factory-Price-PPR-PP-PVC-Pipe-and-Fittings-for-Water-Supply-Full-Size-20-160mm-High-Quality-PPR-Pipe-Fittings-PPR-Tube-Building-Material.webp"},
@@ -93,7 +93,7 @@ function renderProducts(){
  const hasFilters=state.category!=="Barchasi"||state.search.trim()!==""||state.sort!=="featured"||state.priceRange!=="all"||state.favoritesOnly;
  $("#resetCatalog").hidden=!hasFilters;
  $("#clearSearch").hidden=!state.search;
- $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
+ $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
  renderCompareBar();
  persistState();
 }
@@ -109,20 +109,20 @@ function renderCompareBar(){
 function showComparison(){
  const chosen=[...state.compare].map(id=>products.find(p=>p.id===id)).filter(Boolean);
  if(chosen.length<2)return;
- $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><div class="comparison-content"><span class="eyebrow dark">MAHSULOTLAR TAQQOSLANISHI</span><h2>Tanlovingizni solishtiring</h2><div class="comparison-table" style="--compare-columns:${chosen.length}"><div class="comparison-label">Mahsulot</div>${chosen.map(p=>`<div class="comparison-product"><img src="${p.image}" alt="${p.name}"><strong>${p.name}</strong></div>`).join("")}<div class="comparison-label">Kategoriya</div>${chosen.map(p=>`<div>${p.category}</div>`).join("")}<div class="comparison-label">Namuna narx</div>${chosen.map(p=>`<div class="comparison-price">${money(p.price)}</div>`).join("")}</div><p class="comparison-disclaimer">Narxlar namuna sifatida ko‘rsatilgan. Haqiqiy narx va mavjudlikni do‘kon bilan aniqlashtiring.</p></div>`;
+ $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><div class="comparison-content"><span class="eyebrow dark">MAHSULOTLAR TAQQOSLANISHI</span><h2>Tanlovingizni solishtiring</h2><div class="comparison-table" style="--compare-columns:${chosen.length}"><div class="comparison-label">Mahsulot</div>${chosen.map(p=>`<div class="comparison-product"><img data-product-image="${p.id}" src="${p.image}" alt="${p.name}"><strong>${p.name}</strong></div>`).join("")}<div class="comparison-label">Kategoriya</div>${chosen.map(p=>`<div>${p.category}</div>`).join("")}<div class="comparison-label">Namuna narx</div>${chosen.map(p=>`<div class="comparison-price">${money(p.price)}</div>`).join("")}</div><p class="comparison-disclaimer">Narxlar namuna sifatida ko‘rsatilgan. Haqiqiy narx va mavjudlikni do‘kon bilan aniqlashtiring.</p></div>`;
  $("#productModal").classList.add("show");
  $("#closeProductModal").addEventListener("click",closeProduct);
 }
 function renderCart(){
  const count=state.cart.reduce((s,x)=>s+x.qty,0),total=state.cart.reduce((s,x)=>s+x.qty*x.price,0);
  $("#cartCount").textContent=count;$("#cartTotal").textContent=money(total);
- $("#cartItems").innerHTML=state.cart.map(x=>`<div class="cart-row"><img src="${x.image}" alt=""><div><strong>${x.name}</strong><small>${money(x.price)}</small><div class="qty-control"><button data-qty="-1" data-id="${x.id}">−</button><span>${x.qty}</span><button data-qty="1" data-id="${x.id}">+</button></div></div><span class="line-price">${money(x.price*x.qty)}</span></div>`).join("");
+ $("#cartItems").innerHTML=state.cart.map(x=>`<div class="cart-row"><img data-product-image="${x.id}" src="${x.image}" alt=""><div><strong>${x.name}</strong><small>${money(x.price)}</small><div class="qty-control"><button data-qty="-1" data-id="${x.id}">−</button><span>${x.qty}</span><button data-qty="1" data-id="${x.id}">+</button></div></div><span class="line-price">${money(x.price*x.qty)}</span></div>`).join("");
  $("#cartEmpty").style.display=count?"none":"flex";$("#cartSummary").style.display=count?"block":"none";
  persistState();
 }
 function showProduct(p){
  if(!p)return;
- $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><img class="product-modal-image" src="${p.image}" alt="${p.name}"><div class="product-modal-copy"><span class="product-category">${p.category}</span><h2>${p.name}</h2><p>Ushbu mahsulot bo‘yicha batafsil ma’lumot, mavjudligi va yakuniy narxni do‘konimiz bilan buyurtmani tasdiqlash vaqtida aniqlashtiring.</p><div class="product-modal-price">${money(p.price)} <small>Namuna narx</small></div><div class="product-specs"><div><span>Kategoriya</span><b>${p.category}</b></div><div><span>Material</span><b>Do‘kondan aniqlashtiring</b></div><div><span>O‘lcham va rang</span><b>Do‘kondan aniqlashtiring</b></div><div><span>Komplekt va kafolat</span><b>Do‘kondan aniqlashtiring</b></div></div><div class="product-modal-actions"><button class="btn btn-primary" id="detailAdd" data-id="${p.id}">Savatga qo‘shish <span>＋</span></button><button class="btn" id="detailFavorite" data-id="${p.id}" style="background:#edf5fa;color:#173958">♡ Sevimlilarga</button></div></div>`;
+ $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><img class="product-modal-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}"><div class="product-modal-copy"><span class="product-category">${p.category}</span><h2>${p.name}</h2><p>Ushbu mahsulot bo‘yicha batafsil ma’lumot, mavjudligi va yakuniy narxni do‘konimiz bilan buyurtmani tasdiqlash vaqtida aniqlashtiring.</p><div class="product-modal-price">${money(p.price)} <small>Namuna narx</small></div><div class="product-specs"><div><span>Kategoriya</span><b>${p.category}</b></div><div><span>Material</span><b>Do‘kondan aniqlashtiring</b></div><div><span>O‘lcham va rang</span><b>Do‘kondan aniqlashtiring</b></div><div><span>Komplekt va kafolat</span><b>Do‘kondan aniqlashtiring</b></div></div><div class="product-modal-actions"><button class="btn btn-primary" id="detailAdd" data-id="${p.id}">Savatga qo‘shish <span>＋</span></button><button class="btn" id="detailFavorite" data-id="${p.id}" style="background:#edf5fa;color:#173958">♡ Sevimlilarga</button></div></div>`;
  $("#productModal").classList.add("show");
  $("#closeProductModal").addEventListener("click",closeProduct);
  $("#detailAdd").addEventListener("click",()=>{const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();closeProduct();toast("Mahsulot savatga qo‘shildi")});
@@ -198,10 +198,31 @@ $("#compareOpen").addEventListener("click",showComparison);
 $("#compareClear").addEventListener("click",()=>{state.compare.clear();renderProducts()});
 $("#year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
-// Rasm manbasi ishlamasa, noto‘g‘ri ikonka ko‘rsatmaymiz.
+// Asosiy rasm ochilmasa, shu mahsulot kategoriyasiga mos zaxira rasmni yuklaymiz.
+const categoryImageFallback={
+ "Kranlar":"https://images.pexels.com/photos/36446634/pexels-photo-36446634.jpeg",
+ "Dush tizimlari":"https://www.aguacanada.com/cdn/shop/files/VIANCA_grande.jpg?v=1755185339",
+ "Rakvina":"https://image.made-in-china.com/2f0j00UJzVIDRdnyue/Bathroom-Sink-Ceramic-Wash-Basin-China-Manufacturer-Art-Basin-White-Sanitary-Ware.jpg",
+ "Unitazlar":"https://kehu02.grofrom.com/www.anyisanitaryware.com/3fbe2cab6c30ef02afd26698b976f709.jpg",
+ "Vannalar":"https://images.thdstatic.com/productImages/30170fa8-7e45-490c-ac39-b87122b4825b/svn/white-vanityfus-freestanding-tubs-vf-bf13121-64_600.jpg",
+ "Quvurlar":"https://www.hailigd.com/upfile/pvc-drainage-pipe%20%281%29575.webp",
+ "Fitinglar":"https://s.alicdn.com/@sc04/kf/H17aeaa77e79145d8a3e4e6d8efbe6c71K/PN20-PN25-Polypropylene-PPR-Pipe-Fittings-Elbow-Tee-Coupling-Socket-for-Hot-and-Cold-Water-Plumbing-System.jpg",
+ "Sifonlar":"https://static.tildacdn.com/tild3432-3237-4032-a437-393361626666/B40059.png",
+ "Nasoslar":"https://www.rhinojamaica.com/wp-content/uploads/2022/09/CAM50N-00-110-230-50-hydromatic.jpg",
+ "Filtrlar":"https://waterfilter.com.au/cdn/shop/products/TM-310122-1048-min_1500x.png?v=1695901964",
+ "Isitish":"https://cdn.manomano.com/images/images_products/38212111/P/159118194_1.jpg",
+ "Montaj materiallari":"https://www.slov-aqua.eu/user/categories/orig/tesniaci_material_a_spony.jpg",
+ "Aksessuarlar":"https://img.reuter.com/products/hg/1400x1400/hg-41749000-41770000-41745000_0.jpg"
+};
 document.addEventListener("error",e=>{
  const img=e.target;
  if(!(img instanceof HTMLImageElement))return;
+ if(img.dataset.productImage&&!img.dataset.fallbackTried){
+   const product=products.find(p=>p.id===Number(img.dataset.productImage));
+   const fallback=product&&categoryImageFallback[product.category];
+   img.dataset.fallbackTried="1";
+   if(fallback&&img.src!==fallback){img.src=fallback;return;}
+ }
  if(img.closest(".product-image-wrap,.cart-row,.product-modal,.comparison-product,.collection-card,.story-visual")){
    img.style.display="none";
    img.parentElement?.classList.add("image-fallback");
