@@ -23,7 +23,6 @@ function renderProducts(){
  $("#resultCount").textContent=list.length+" ta mahsulot";
  $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button></div></article>`).join(""):'<div class="empty-results">Bu so‘rov bo‘yicha mahsulot topilmadi. Boshqa nom bilan qidirib ko‘ring.</div>';
  persistState();
- persistState();
 }
 function renderCart(){
  const count=state.cart.reduce((s,x)=>s+x.qty,0),total=state.cart.reduce((s,x)=>s+x.qty*x.price,0);
@@ -70,10 +69,11 @@ $("#checkoutForm").addEventListener("submit",e=>{
  const data=Object.fromEntries(new FormData(e.currentTarget).entries());
  const digits=data.phone.replace(/\D/g,"");
  if(digits.length<9){toast("Telefon raqamini to‘g‘ri kiriting.");return;}
- const order={customer:data,items:state.cart.map(({id,name,price,qty})=>({id,name,price,qty})),total:state.cart.reduce((s,x)=>s+x.price*x.qty,0),createdAt:new Date().toISOString()};
- console.info("ALMAZ SANTEXNIKA — demo order (not sent to a server):",order);
- closeCheckout();closeCart();state.cart=[];renderCart();e.currentTarget.reset();
- toast("Rahmat! Bu demo buyurtma serverga yuborilmadi.");
+ // Bu demo versiyada buyurtma serverga yuborilmaydi.
+ // Mijoz ma'lumotlarini console yoki boshqa joyga yozmaymiz.
+ closeCheckout();
+ toast("Bu demo versiya: buyurtma yuborilmadi. Savatingiz saqlanib qoldi.");
 });
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#catalog").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#searchInput").focus(),250);}});
 $("#year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
