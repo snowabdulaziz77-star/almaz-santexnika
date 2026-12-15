@@ -30,7 +30,7 @@ This repository is a **frontend presentation prototype**, not a live order-proce
 - Business: ALMAZ SANTEXNIKA
 - Location: Andijon viloyati, Shahrixon tumani
 - Currency: UZS
-- Phone number and Telegram address: not supplied yet; placeholders are intentionally omitted.
+- Shop contact: Axmedov Donyor, +998 97 990 55 00 (tap-to-call link is shown on the storefront). Telegram destination is still needed for automated order notifications.
 
 ## Before accepting real orders
 1. Replace all sample products, prices and photos with owner-confirmed inventory.
