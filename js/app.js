@@ -85,15 +85,30 @@ $("#checkoutButton").addEventListener("click",()=>{if(!state.cart.length)return;
 function closeCheckout(){$("#checkoutModal").classList.remove("show")}
 $("#closeCheckout").addEventListener("click",closeCheckout);
 $("#checkoutModal").addEventListener("click",e=>{if(e.target===$("#checkoutModal"))closeCheckout()});
-$("#checkoutForm").addEventListener("submit",e=>{
+// Worker deploy qilingach, shu manzilga uning HTTPS URL manzilini kiriting.
+const ORDER_API_URL = "";
+$("#checkoutForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const data=Object.fromEntries(new FormData(e.currentTarget).entries());
- const digits=data.phone.replace(/\D/g,"");
- if(digits.length<9){toast("Telefon raqamini to‘g‘ri kiriting.");return;}
- // Bu demo versiyada buyurtma serverga yuborilmaydi.
- // Mijoz ma'lumotlarini console yoki boshqa joyga yozmaymiz.
- closeCheckout();
- toast("Bu demo versiya: buyurtma yuborilmadi. Savatingiz saqlanib qoldi.");
+ if(!ORDER_API_URL){toast("Buyurtma serveri hali ulanmagan. Hozircha demo rejim.");return;}
+ if(!state.cart.length)return;
+ const form=e.currentTarget;
+ const submit=form.querySelector('button[type="submit"]');
+ const original=submit.innerHTML;
+ const data=Object.fromEntries(new FormData(form).entries());
+ const digits=String(data.phone||"").replace(/\D/g,"");
+ if(String(data.name||"").trim().length<2||digits.length<9){toast("Ism yoki telefon raqamini tekshiring.");return;}
+ submit.disabled=true;submit.textContent="Yuborilmoqda…";
+ try{
+  const response=await fetch(ORDER_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   customerName:String(data.name).trim(),phone:String(data.phone).trim(),address:String(data.address||"").trim(),note:String(data.note||"").trim(),
+   items:state.cart.map(item=>({id:item.id,quantity:item.qty}))
+  })});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||"Buyurtma yuborilmadi.");
+  state.cart=[];renderCart();closeCheckout();closeCart();form.reset();
+  toast("Buyurtma "+result.orderId+" qabul qilindi!");
+ }catch(error){toast(error.message||"Ulanishda xatolik. Qayta urinib ko‘ring.");}
+ finally{submit.disabled=false;submit.innerHTML=original;}
 });
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#catalog").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("#searchInput").focus(),250);}});
 const backToTop=$("#backToTop");
