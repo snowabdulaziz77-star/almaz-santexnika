@@ -1,8 +1,8 @@
 /**
- * ALMAZ SANTEXNIKA order API — Cloudflare Worker.
- * Bind a KV namespace as ORDERS; configure TELEGRAM_BOT_TOKEN,
- * TELEGRAM_CHAT_ID as Worker secrets and ALLOWED_ORIGIN as a variable.
- * NOTE: catalog values below are demo prices until owner confirms inventory.
+ * ALMAZ SANTEXNIKA — Cloudflare Worker.
+ * Bind KV namespace ORDERS. Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ADMIN_TOKEN.
+ * Variable: ALLOWED_ORIGIN.
+ * Catalog prices are demo values until confirmed by the shop.
  */
 const CATALOG = {
   1: { name: "Zamonaviy oshxona krani", price: 285000 },
@@ -14,99 +14,137 @@ const CATALOG = {
   7: { name: "Minimalist rakvina", price: 610000 },
   8: { name: "Santexnika ulash moslamasi", price: 45000 }
 };
+const STATUSES = new Set(["new", "confirmed", "preparing", "completed", "cancelled"]);
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
-  status, headers: { "content-type": "application/json; charset=utf-8", ...headers }
+  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
 });
 const clean = (value, max = 180) => String(value ?? "").replace(/[<>\u0000-\u001F]/g, " ").trim().slice(0, max);
 function corsHeaders(origin, allowed) {
   return {
     "Access-Control-Allow-Origin": origin === allowed ? origin : "null",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "POST, GET, PATCH, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
+}
+function isAdmin(request, env) {
+  const expected = env.ADMIN_TOKEN || "";
+  const supplied = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  return expected.length >= 24 && supplied.length === expected.length &&
+    crypto.subtle ? supplied === expected : false;
+}
+async function listOrders(env) {
+  const orders = [];
+  let cursor;
+  do {
+    const page = await env.ORDERS.list({ prefix: "order:", limit: 1000, ...(cursor ? { cursor } : {}) });
+    const values = await Promise.all(page.keys.map(key => env.ORDERS.get(key.name, "json")));
+    for (const value of values) if (value) orders.push(value);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  return orders;
+}
+async function createOrder(request, env, cors) {
+  if (!env.ORDERS || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+    return json({ error: "Server is not fully configured" }, 503, cors);
+  }
+  let input;
+  try { input = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
+  const customerName = clean(input?.customerName, 100);
+  const phone = clean(input?.phone, 32);
+  const address = clean(input?.address, 180);
+  const note = clean(input?.note, 300);
+  const phoneDigits = phone.replace(/\D/g, "");
+  if (customerName.length < 2 || phoneDigits.length < 9 || phoneDigits.length > 15) {
+    return json({ error: "Ism yoki telefon raqami noto‘g‘ri." }, 400, cors);
+  }
+  if (!Array.isArray(input?.items) || input.items.length < 1 || input.items.length > 20) {
+    return json({ error: "Savat tarkibi noto‘g‘ri." }, 400, cors);
+  }
+  const items = [];
+  let total = 0;
+  for (const raw of input.items) {
+    const id = Number(raw?.id), quantity = Number(raw?.quantity), product = CATALOG[id];
+    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+      return json({ error: "Mahsulot yoki miqdor noto‘g‘ri." }, 400, cors);
+    }
+    items.push({ id, name: product.name, price: product.price, quantity });
+    total += product.price * quantity;
+  }
+  if (!Number.isSafeInteger(total) || total <= 0) return json({ error: "Buyurtma summasi noto‘g‘ri." }, 400, cors);
+  const orderId = "ALM-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+  const order = {
+    orderId, status: "new", customerName, phone, address, note, items, total,
+    currency: "UZS", priceStatus: "DEMO — narxlar do‘kon bilan tasdiqlanadi",
+    createdAt: new Date().toISOString()
+  };
+  try {
+    await env.ORDERS.put("order:" + orderId, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 90 });
+  } catch {
+    return json({ error: "Buyurtmani saqlashda xatolik. Qayta urinib ko‘ring." }, 503, cors);
+  }
+  const lines = [
+    "🛒 ALMAZ SANTEXNIKA — yangi buyurtma",
+    "Buyurtma: " + orderId, "Mijoz: " + customerName, "Telefon: " + phone,
+    "Manzil: " + (address || "Ko‘rsatilmagan"), note ? "Izoh: " + note : "",
+    "", ...items.map(item => "• " + item.name + " × " + item.quantity + " — " +
+      new Intl.NumberFormat("uz-UZ").format(item.price * item.quantity) + " so‘m"),
+    "", "Jami (namuna): " + new Intl.NumberFormat("uz-UZ").format(total) + " so‘m",
+    "Eslatma: narxlar va mavjudlikni mijoz bilan tasdiqlang."
+  ].filter(Boolean);
+  try {
+    const telegram = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join("\n") })
+    });
+    const result = await telegram.json().catch(() => ({}));
+    if (!telegram.ok || !result.ok) {
+      await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "failed" }), { expirationTtl: 7776000 });
+      return json({ error: "Buyurtma saqlandi, ammo Telegram xabari yuborilmadi.", orderId }, 502, cors);
+    }
+    await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "sent" }), { expirationTtl: 7776000 });
+  } catch {
+    return json({ error: "Buyurtma saqlandi, ammo Telegram bilan aloqa amalga oshmadi.", orderId }, 502, cors);
+  }
+  return json({ ok: true, orderId, message: "Buyurtma qabul qilindi. Do‘kon narx va mavjudlikni tasdiqlaydi." }, 201, cors);
 }
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const allowed = env.ALLOWED_ORIGIN || "";
     const cors = corsHeaders(origin, allowed);
+    const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, cors);
     if (!allowed || origin !== allowed) return json({ error: "Origin not allowed" }, 403, cors);
-    if (!env.ORDERS || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-      return json({ error: "Server is not fully configured" }, 503, cors);
-    }
+    if (!env.ORDERS) return json({ error: "Order storage is not configured" }, 503, cors);
 
-    let input;
-    try { input = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
-    const customerName = clean(input?.customerName, 100);
-    const phone = clean(input?.phone, 32);
-    const address = clean(input?.address, 180);
-    const note = clean(input?.note, 300);
-    const phoneDigits = phone.replace(/\D/g, "");
-    if (customerName.length < 2 || phoneDigits.length < 9 || phoneDigits.length > 15) {
-      return json({ error: "Ism yoki telefon raqami noto‘g‘ri." }, 400, cors);
-    }
-    if (!Array.isArray(input?.items) || input.items.length < 1 || input.items.length > 20) {
-      return json({ error: "Savat tarkibi noto‘g‘ri." }, 400, cors);
-    }
-
-    const items = [];
-    let total = 0;
-    for (const raw of input.items) {
-      const id = Number(raw?.id);
-      const quantity = Number(raw?.quantity);
-      const product = CATALOG[id];
-      if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-        return json({ error: "Mahsulot yoki miqdor noto‘g‘ri." }, 400, cors);
+    if (url.pathname === "/admin/orders") {
+      if (!isAdmin(request, env)) return json({ error: "Admin ruxsati yo‘q. Kalitni tekshiring." }, 401, cors);
+      if (request.method === "GET") {
+        try { return json({ ok: true, orders: await listOrders(env) }, 200, cors); }
+        catch { return json({ error: "Buyurtmalarni yuklab bo‘lmadi." }, 500, cors); }
       }
-      items.push({ id, name: product.name, price: product.price, quantity });
-      total += product.price * quantity;
-    }
-    if (!Number.isSafeInteger(total) || total <= 0) return json({ error: "Buyurtma summasi noto‘g‘ri." }, 400, cors);
-
-    const orderId = "ALM-" + crypto.randomUUID().slice(0, 8).toUpperCase();
-    const order = {
-      orderId, status: "new", customerName, phone, address, note, items, total,
-      currency: "UZS", priceStatus: "DEMO — narxlar do‘kon bilan tasdiqlanadi",
-      createdAt: new Date().toISOString()
-    };
-
-    try {
-      await env.ORDERS.put("order:" + orderId, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 90 });
-    } catch {
-      return json({ error: "Buyurtmani saqlashda xatolik. Qayta urinib ko‘ring." }, 503, cors);
-    }
-
-    const lines = [
-      "🛒 ALMAZ SANTEXNIKA — yangi buyurtma",
-      "Buyurtma: " + orderId,
-      "Mijoz: " + customerName,
-      "Telefon: " + phone,
-      "Manzil: " + (address || "Ko‘rsatilmagan"),
-      note ? "Izoh: " + note : "",
-      "",
-      ...items.map(item => "• " + item.name + " × " + item.quantity + " — " + new Intl.NumberFormat("uz-UZ").format(item.price * item.quantity) + " so‘m"),
-      "",
-      "Jami (namuna): " + new Intl.NumberFormat("uz-UZ").format(total) + " so‘m",
-      "Eslatma: narxlar va mavjudlikni mijoz bilan tasdiqlang."
-    ].filter(Boolean);
-    try {
-      const telegram = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join("\n") })
-      });
-      const result = await telegram.json().catch(() => ({}));
-      if (!telegram.ok || !result.ok) {
-        await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "failed" }), { expirationTtl: 60 * 60 * 24 * 90 });
-        return json({ error: "Buyurtma saqlandi, ammo Telegram xabari yuborilmadi. Do‘kon bilan bog‘laning.", orderId }, 502, cors);
+      if (request.method === "PATCH") {
+        const id = clean(url.searchParams.get("id"), 32);
+        let input;
+        try { input = await request.json(); } catch { return json({ error: "JSON noto‘g‘ri." }, 400, cors); }
+        if (!/^ALM-[A-F0-9]{8}$/.test(id) || !STATUSES.has(input?.status)) {
+          return json({ error: "Buyurtma ID yoki status noto‘g‘ri." }, 400, cors);
+        }
+        try {
+          const order = await env.ORDERS.get("order:" + id, "json");
+          if (!order) return json({ error: "Buyurtma topilmadi." }, 404, cors);
+          const updated = { ...order, status: input.status, updatedAt: new Date().toISOString() };
+          await env.ORDERS.put("order:" + id, JSON.stringify(updated), { expirationTtl: 7776000 });
+          return json({ ok: true, order: updated }, 200, cors);
+        } catch { return json({ error: "Statusni saqlashda xatolik." }, 500, cors); }
       }
-      await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "sent" }), { expirationTtl: 60 * 60 * 24 * 90 });
-    } catch {
-      return json({ error: "Buyurtma saqlandi, ammo Telegram bilan aloqa amalga oshmadi.", orderId }, 502, cors);
+      return json({ error: "Method not allowed" }, 405, cors);
     }
-    return json({ ok: true, orderId, message: "Buyurtma qabul qilindi. Do‘kon narx va mavjudlikni tasdiqlaydi." }, 201, cors);
+
+    if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, cors);
+    return createOrder(request, env, cors);
   }
 };
