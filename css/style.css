@@ -155,3 +155,15 @@ footer{background:#081a2c}
 @media(max-width:680px){
   .product-details-btn{font-size:9px;padding:9px 6px}
 }
+
+
+/* Premium usability upgrades */
+.empty-results{grid-column:1/-1;padding:48px 24px;text-align:center;border:1px dashed #cbd9e5;border-radius:18px;background:linear-gradient(145deg,#f8fbfd,#eef5fa)}
+.empty-results strong{display:block;color:var(--navy);font:800 20px Manrope,sans-serif}
+.empty-results p{max-width:440px;margin:10px auto 20px;color:#718397;font-size:13px;line-height:1.8}
+.empty-results .btn{margin:auto}
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:46px;height:46px;border:1px solid #ffffff30;border-radius:14px;background:#0b2138;color:#fff;font-size:23px;box-shadow:0 12px 32px #06172735;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:hover{background:#168de0;transform:translateY(-3px)}
+@media(max-width:680px){.back-to-top{right:15px;bottom:15px;width:42px;height:42px;border-radius:12px}.empty-results{padding:34px 18px}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
