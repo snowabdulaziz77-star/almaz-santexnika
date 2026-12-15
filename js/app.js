@@ -86,7 +86,7 @@ function closeCheckout(){$("#checkoutModal").classList.remove("show")}
 $("#closeCheckout").addEventListener("click",closeCheckout);
 $("#checkoutModal").addEventListener("click",e=>{if(e.target===$("#checkoutModal"))closeCheckout()});
 // Worker deploy qilingach, shu manzilga uning HTTPS URL manzilini kiriting.
-const ORDER_API_URL = "";
+const ORDER_API_URL = "https://misty-wood-8a41.deutschpower.workers.dev";
 $("#checkoutForm").addEventListener("submit",async e=>{
  e.preventDefault();
  if(!ORDER_API_URL){toast("Buyurtma serveri hali ulanmagan. Hozircha demo rejim.");return;}
