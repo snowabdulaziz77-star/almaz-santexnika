@@ -173,3 +173,15 @@ footer{background:#081a2c}
 .catalog-selects{display:flex;gap:10px;align-items:center}
 .catalog-selects select{min-width:165px}
 @media(max-width:680px){.catalog-toolbar{flex-wrap:wrap}.catalog-toolbar .search-box{max-width:none;flex-basis:100%}.catalog-selects{width:100%;display:grid;grid-template-columns:1fr 1fr}.catalog-selects select{min-width:0;width:100%;padding-left:10px;padding-right:25px;font-size:10px}}
+
+
+/* Product comparison */
+.compare-btn{display:block;width:100%;margin-top:7px;padding:9px;border:1px solid #dce8f1;border-radius:9px;background:#fff;color:#46627a;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
+.compare-btn:hover,.compare-btn.active{border-color:#168de0;background:#edf7fe;color:#087cc5}
+.compare-bar{position:fixed;z-index:35;left:50%;bottom:18px;transform:translate(-50%,20px);width:min(760px,calc(100% - 32px));display:flex;align-items:center;gap:16px;padding:13px 16px;border:1px solid #dce8f1;border-radius:16px;background:#fff;box-shadow:0 18px 55px #06172725;opacity:0;visibility:hidden;transition:.22s}
+.compare-bar.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.compare-bar-copy{display:grid;gap:3px;min-width:0;flex:1}.compare-bar-copy strong{font:800 12px Manrope;color:#102b49}.compare-bar-copy span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#718397;font-size:10px}
+.compare-count{font-size:11px;font-weight:800;color:#168de0;white-space:nowrap}.compare-clear{border:0;background:transparent;color:#718397;font-size:10px;cursor:pointer;white-space:nowrap}.compare-open{padding:11px 15px;white-space:nowrap}
+.comparison-content{grid-column:1/-1;padding:12px 5px 4px}.comparison-content h2{font:800 25px Manrope;color:#102b49;margin:12px 0 22px}.comparison-table{display:grid;grid-template-columns:120px repeat(var(--compare-columns,2),minmax(0,1fr));gap:0;border:1px solid #e3ebf2;border-radius:12px;overflow:hidden;font-size:12px}.comparison-table>div{padding:13px;border-bottom:1px solid #e8eef3;border-right:1px solid #e8eef3;color:#304b63}.comparison-table>div:nth-last-child(-n+3){border-bottom:0}.comparison-label{background:#f5f8fb;font-weight:800;color:#718397!important}.comparison-product{display:grid;gap:9px;align-content:start}.comparison-product img{width:100%;height:115px;object-fit:cover;border-radius:8px}.comparison-product strong{font-size:11px;line-height:1.5;color:#102b49}.comparison-price{font-weight:800;color:#087cc5!important}.comparison-disclaimer{margin:16px 0 0;color:#81909d;font-size:11px;line-height:1.7}
+@media(max-width:600px){.compare-bar{bottom:10px;gap:8px;padding:10px}.compare-bar-copy span{max-width:130px}.compare-clear{font-size:9px}.compare-open{padding:10px;font-size:10px}.compare-count{font-size:10px}.comparison-content{overflow-x:auto}.comparison-table{min-width:490px}}
+@media(prefers-reduced-motion:reduce){.compare-bar,.compare-btn{transition:none}}
