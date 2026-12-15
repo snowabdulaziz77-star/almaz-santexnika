@@ -20,3 +20,26 @@ footer{background:#071726;color:#cbd8e2}.footer-main{display:grid;grid-template-
 
 /* Verified shop contact details */
 .contact-card .contact-phone{display:flex;align-items:center;justify-content:space-between;margin-top:3px;padding:12px 14px;border:1px solid #70c5ff55;border-radius:9px;background:#168de01c;color:#fff;font-size:15px;letter-spacing:.02em}.contact-card .contact-phone span{color:#70c5ff}.footer-links a{color:#92a6b7;text-decoration:none}.footer-links a:hover{color:#70c5ff}
+
+
+/* FAQ — helpful buying guidance */
+.faq-section{background:#f4f7fa;border-top:1px solid #e8eef3}
+.faq-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:90px;align-items:start}
+.faq-intro h2{font:800 clamp(34px,4vw,48px)/1.15 var(--display);letter-spacing:-.06em;color:var(--navy);margin:20px 0}
+.faq-intro h2 em{font-family:var(--serif);font-weight:400;color:#168bd2;letter-spacing:-.045em}
+.faq-intro>p{max-width:390px;color:#788b9c;font-size:12px;line-height:1.95}
+.faq-contact-link{display:inline-flex;gap:12px;align-items:center;margin-top:22px;color:#087fc4;font-size:11px;font-weight:800}
+.faq-contact-link span{font-size:16px}
+.faq-list{border-top:1px solid #dce6ee}
+.faq-item{border-bottom:1px solid #dce6ee;padding:0 3px}
+.faq-item summary{min-height:76px;display:grid;grid-template-columns:38px 1fr 22px;gap:14px;align-items:center;list-style:none;cursor:pointer}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary>span{font:800 10px var(--display);color:#168bd2}
+.faq-item summary>b{font:800 13px var(--display);color:var(--navy)}
+.faq-item summary>i{width:20px;height:20px;border:1px solid #d8e4ed;border-radius:50%;position:relative}
+.faq-item summary>i:before,.faq-item summary>i:after{content:"";position:absolute;width:8px;height:1.5px;background:#168bd2;left:5px;top:9px}
+.faq-item summary>i:after{transform:rotate(90deg);transition:transform .2s}
+.faq-item[open] summary>i:after{transform:rotate(0)}
+.faq-item p{margin:0 35px 23px 52px;max-width:570px;color:#788b9c;font-size:11px;line-height:1.9}
+@media(max-width:850px){.faq-layout{grid-template-columns:1fr;gap:35px}.faq-intro>p{max-width:560px}}
+@media(max-width:560px){.faq-item summary{min-height:70px;grid-template-columns:27px 1fr 20px;gap:9px}.faq-item summary>b{font-size:11px}.faq-item p{margin:0 12px 20px 36px;font-size:10px}}
