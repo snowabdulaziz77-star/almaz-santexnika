@@ -1,45 +1,41 @@
 # ALMAZ SANTEXNIKA
 
-Premium, responsive Uzbek-language storefront showcase for the plumbing shop in Shahrixon, Andijan.
+Premium, responsive Uzbek-language storefront for the plumbing shop in Shahrixon, Andijan.
 
 ## Project files
-- `index.html` — storefront structure, metadata and content
+- `index.html` — storefront structure and content
 - `css/style.css` — responsive design and accessibility styles
-- `js/app.js` — sample catalog, search, categories, sorting, favorites, cart and demo form
-- `favicon.svg` — brand favicon
+- `js/app.js` — sample catalog, search, filters, favorites, cart and checkout integration
+- `functions/telegram-worker.js` — Cloudflare Worker order API (KV storage + Telegram notification)
 
-## Run locally
-Open `index.html` in a browser or use VS Code Live Server.
+## Current status
+The storefront and order API source are in GitHub. The Worker still needs to be deployed and configured in Cloudflare before real checkout can work.
 
-## Current status — presentation prototype
-This repository is a **frontend presentation prototype**, not a live order-processing system.
+- Product names, images and prices are demo data. Confirm actual inventory and prices with the shop owner before accepting real orders.
+- The browser sends product IDs and quantities only. The Worker calculates prices from its own server-side catalog.
+- The Worker stores orders in Cloudflare KV for 90 days and sends a Telegram notification to the configured chat.
+- Checkout remains in demo mode while `ORDER_API_URL` in `js/app.js` is empty.
+- No Firebase order database or admin dashboard is connected yet.
 
-- Product names, images and prices are sample data. Confirm and replace them with the shop's actual inventory before publishing as a live catalog.
-- Search, category filters, sorting, product details, favorites and cart are browser-side demo features. Cart and favorites are stored in localStorage.
-- The checkout form is demonstrative only. It does not send customer data to the shop, Firebase or Telegram.
-- No live inventory, admin dashboard, customer order database or Telegram notifications are connected.
-- Do not treat a submitted demo form as a real order.
+## Cloudflare setup
+Follow [ADMIN_AND_FIREBASE_SETUP.md](ADMIN_AND_FIREBASE_SETUP.md) for KV binding, Worker deployment and secret configuration.
+
+Required Worker settings:
+- KV binding: `ORDERS`
+- Secret: `TELEGRAM_BOT_TOKEN`
+- Secret: `TELEGRAM_CHAT_ID`
+- Variable: `ALLOWED_ORIGIN`
+
+After deployment, set the Worker HTTPS URL in `ORDER_API_URL` in `js/app.js`.
 
 ## Security
-- Firestore rules deny public order creation.
-- Admin writes require a trusted Firebase Authentication custom claim.
-- Never place service-account credentials, Telegram bot tokens or server secrets in frontend code or the public repository.
-- Do not weaken Firestore or Storage rules to make the demo appear functional.
+- Never put the Telegram bot token in frontend code, GitHub, or chat.
+- Never weaken Firestore or Storage rules to make checkout appear functional.
+- Keep customer order details private; KV order records expire after 90 days.
+- A Telegram notification is not confirmation of stock or final pricing. The shop must confirm the order with the customer.
 
 ## Business information
 - Business: ALMAZ SANTEXNIKA
 - Location: Andijon viloyati, Shahrixon tumani
-- Currency: UZS
-- Shop contact: Axmedov Donyor, +998 97 990 55 00 (tap-to-call link is shown on the storefront). Telegram destination is still needed for automated order notifications.
-
-## Before accepting real orders
-1. Replace all sample products, prices and photos with owner-confirmed inventory.
-2. Add the Firebase Web App configuration using public client config only.
-3. Implement a trusted server endpoint that validates product IDs, current prices, stock and customer input.
-4. Configure secure Firebase Auth admin access and test Firestore/Storage rules.
-5. Configure Telegram credentials as server-side secrets, never in browser code.
-6. Test the full order lifecycle on desktop and mobile.
-7. Deploy only after security and end-to-end tests pass.
-
-## Deployment
-Firebase Hosting is configured in `firebase.json`. A deployment must be run by an authenticated Firebase CLI account with access to project `almaz-santexnika`. A GitHub commit alone does not update the hosted site unless a deployment workflow is configured and succeeds.
+- Shop contact: Axmedov Donyor, +998 97 990 55 00
+- Telegram bot: [@AlmazSantexnikaBot](https://t.me/AlmazSantexnikaBot)
