@@ -198,5 +198,20 @@ $("#compareOpen").addEventListener("click",showComparison);
 $("#compareClear").addEventListener("click",()=>{state.compare.clear();renderProducts()});
 $("#year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
-// Rasmlar yuklanmasa, kartada tushunarli zaxira ko‘rinishini ko‘rsatish.
-document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;if(img.closest(".product-image-wrap,.collection-card,.story-visual,.product-modal")){img.style.display="none";img.parentElement?.classList.add("image-fallback")}},true);
+// Tashqi rasm manbasi ishlamasa, mahsulot uchun lokal SVG tasvir ko‘rsatamiz.
+function makeProductFallback(img){
+ const alt=img.alt||"ALMAZ SANTEXNIKA";
+ const category=img.closest(".product-card")?.querySelector(".product-category")?.textContent||"SANTEXNIKA";
+ const icons={"Kranlar":"🚰","Dush tizimlari":"🚿","Rakvina":"▱","Unitazlar":"♧","Vannalar":"▱","Quvurlar":"◉","Fitinglar":"⌘","Sifonlar":"∿","Nasoslar":"◉","Filtrlar":"▤","Isitish":"♨","Montaj materiallari":"⚙","Aksessuarlar":"✧"};
+ const icon=icons[category]||"◆";
+ const hue=(Array.from(alt).reduce((n,ch)=>n+ch.charCodeAt(0),0)*17)%360;
+ const svg=['<svg xmlns="http://www.w3.org/2000/svg" width="700" height="700" viewBox="0 0 700 700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl(',hue,',48%,96%)"/><stop offset="1" stop-color="hsl(',(hue+35)%360,',48%,87%)"/></linearGradient></defs><rect width="700" height="700" rx="36" fill="url(#g)"/><circle cx="350" cy="285" r="150" fill="#fff" fill-opacity=".72"/><text x="350" y="355" text-anchor="middle" font-size="180" fill="#173958">',icon,'</text><text x="350" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="4" fill="#173958">ALMAZ SANTEXNIKA</text><text x="350" y="585" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#48647b">',category.replace(/[&<>]/g," "),'</text></svg>'].join("");
+ img.dataset.fallback="1";
+ img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+document.addEventListener("error",e=>{
+ const img=e.target;
+ if(!(img instanceof HTMLImageElement)||img.dataset.fallback==="1")return;
+ if(img.closest(".product-image-wrap,.cart-row,.product-modal,.comparison-product"))makeProductFallback(img);
+ else if(img.closest(".collection-card,.story-visual")){img.style.display="none";img.parentElement?.classList.add("image-fallback")}
+},true);
