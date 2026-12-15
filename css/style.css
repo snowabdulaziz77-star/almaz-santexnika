@@ -43,3 +43,15 @@ footer{background:#071726;color:#cbd8e2}.footer-main{display:grid;grid-template-
 .faq-item p{margin:0 35px 23px 52px;max-width:570px;color:#788b9c;font-size:11px;line-height:1.9}
 @media(max-width:850px){.faq-layout{grid-template-columns:1fr;gap:35px}.faq-intro>p{max-width:560px}}
 @media(max-width:560px){.faq-item summary{min-height:70px;grid-template-columns:27px 1fr 20px;gap:9px}.faq-item summary>b{font-size:11px}.faq-item p{margin:0 12px 20px 36px;font-size:10px}}
+
+/* Catalog controls — clear search and reset active filters */
+.search-box{position:relative}
+.search-box input{min-width:0}
+.search-box kbd{white-space:nowrap;border:1px solid #e4ebf1;border-radius:5px;padding:4px 6px;font:500 8px var(--sans);color:#93a2ae;background:#fff}
+.clear-search{width:25px;height:25px;flex:0 0 25px;border:0;border-radius:7px;background:#eaf2f8;color:#526b80;font-size:18px;line-height:1;cursor:pointer}
+.clear-search[hidden],.reset-catalog[hidden]{display:none}
+.catalog-result-group{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.reset-catalog{border:1px solid #dce8f1;border-radius:7px;background:#f4f9fc;padding:7px 10px;color:#167db9;font-size:9px;font-weight:800;cursor:pointer}
+.reset-catalog:hover{background:#e8f5fc;border-color:#9acdea}
+.catalog-meta{gap:12px}
+@media(max-width:700px){.search-box kbd{font-size:7px;padding:4px}.catalog-result-group{gap:8px}.reset-catalog{font-size:8px;padding:6px 8px}}
