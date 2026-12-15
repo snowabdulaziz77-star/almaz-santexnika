@@ -1,0 +1,12 @@
+node_modules/
+.firebase/
+.firebase-debug.log
+firebase-debug.log
+.env
+.env.*
+!.env.example
+firebase/firebase-config.js
+service-account*.json
+*-service-account*.json
+.DS_Store
+Thumbs.db
