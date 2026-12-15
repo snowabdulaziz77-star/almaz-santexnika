@@ -1,29 +1,45 @@
 # ALMAZ SANTEXNIKA
 
-Premium, responsive storefront prototype for the plumbing supplies shop in Shahrixon, Andijan.
+Premium, responsive Uzbek-language storefront showcase for the plumbing shop in Shahrixon, Andijan.
 
-## Files
-- `index.html` — page structure and Uzbek storefront copy
-- `css/style.css` — responsive visual design
-- `js/app.js` — sample catalog, search, filters, favorites, cart and demo checkout
+## Project files
+- `index.html` — storefront structure, metadata and content
+- `css/style.css` — responsive design and accessibility styles
+- `js/app.js` — sample catalog, search, categories, sorting, favorites, cart and demo form
+- `favicon.svg` — brand favicon
 
 ## Run locally
-Open `index.html` in a browser, or use VS Code Live Server.
+Open `index.html` in a browser or use VS Code Live Server.
 
-## Important: prototype status
-This repository currently contains the frontend prototype. Product names, prices and images are demonstration content and must be replaced with the shop's actual inventory.
+## Current status — presentation prototype
+This repository is a **frontend presentation prototype**, not a live order-processing system.
 
-The checkout currently validates the form in the browser and logs a demo order to the browser console. It does **not** send an order to the shop. Firebase, a secure Telegram bot integration, persistent admin dashboard, live stock and real order notifications are not connected yet. Do not use this demo as a live order-processing system.
+- Product names, images and prices are sample data. Confirm and replace them with the shop's actual inventory before publishing as a live catalog.
+- Search, category filters, sorting, product details, favorites and cart are browser-side demo features. Cart and favorites are stored in localStorage.
+- The checkout form is demonstrative only. It does not send customer data to the shop, Firebase or Telegram.
+- No live inventory, admin dashboard, customer order database or Telegram notifications are connected.
+- Do not treat a submitted demo form as a real order.
 
-## Next implementation steps
-1. Confirm the real product list, prices, photos and categories.
-2. Add Firebase project configuration and secure database rules.
-3. Implement admin authentication and product/order management.
-4. Add a Cloudflare Worker for Telegram notifications; never expose the bot token in frontend code.
-5. Connect checkout to a server-side validated order endpoint.
-6. Test on mobile and desktop, then enable GitHub Pages.
+## Security
+- Firestore rules deny public order creation.
+- Admin writes require a trusted Firebase Authentication custom claim.
+- Never place service-account credentials, Telegram bot tokens or server secrets in frontend code or the public repository.
+- Do not weaken Firestore or Storage rules to make the demo appear functional.
 
-## Shop details currently shown
-Andijon viloyati, Shahrixon tumani — Almaz santexnika do‘koni.
+## Business information
+- Business: ALMAZ SANTEXNIKA
+- Location: Andijon viloyati, Shahrixon tumani
+- Currency: UZS
+- Phone number and Telegram address: not supplied yet; placeholders are intentionally omitted.
 
-Phone number and Telegram link are placeholders until the owner supplies the correct details.
+## Before accepting real orders
+1. Replace all sample products, prices and photos with owner-confirmed inventory.
+2. Add the Firebase Web App configuration using public client config only.
+3. Implement a trusted server endpoint that validates product IDs, current prices, stock and customer input.
+4. Configure secure Firebase Auth admin access and test Firestore/Storage rules.
+5. Configure Telegram credentials as server-side secrets, never in browser code.
+6. Test the full order lifecycle on desktop and mobile.
+7. Deploy only after security and end-to-end tests pass.
+
+## Deployment
+Firebase Hosting is configured in `firebase.json`. A deployment must be run by an authenticated Firebase CLI account with access to project `almaz-santexnika`. A GitHub commit alone does not update the hosted site unless a deployment workflow is configured and succeeds.
