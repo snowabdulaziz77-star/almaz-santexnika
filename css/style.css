@@ -73,3 +73,34 @@ footer{background:#071726;color:#cbd8e2}.footer-main{display:grid;grid-template-
 .guide-callout a{white-space:nowrap;color:#fff;font-size:10px;font-weight:800}
 @media(max-width:950px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.guide-grid{grid-template-columns:1fr}.guide-card{min-height:0;padding:22px}.guide-icon{margin-bottom:18px}.guide-callout{grid-template-columns:1fr;gap:10px;padding:20px}.guide-callout a{margin-top:5px}}
+
+/* Inspiration gallery and customer help sections */
+.inspiration-section{background:#f4f7fa;border-top:1px solid #e8eef3}
+.inspiration-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:235px 235px;gap:14px}
+.inspiration-card{position:relative;display:block;overflow:hidden;border-radius:13px;background:#dce6ed;color:#fff;isolation:isolate}
+.inspiration-card.inspiration-main{grid-row:span 2}
+.inspiration-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.inspiration-card:hover img{transform:scale(1.055)}
+.inspiration-shade{position:absolute;inset:0;background:linear-gradient(0deg,#071b2ddd 0%,#071b2d24 58%,transparent 100%)}
+.inspiration-copy{position:absolute;left:25px;right:20px;bottom:23px;display:grid;gap:7px}
+.inspiration-copy small{font-size:8px;font-weight:800;letter-spacing:.14em;color:#a9dcff}
+.inspiration-copy b{font:800 clamp(17px,2vw,25px) var(--display);letter-spacing:-.04em}
+.inspiration-copy i{font-size:10px;font-style:normal;color:#d4e7f4}
+.inspiration-note{margin:13px 0 0;color:#8a9aa8;font-size:9px;line-height:1.7}
+.help-section{background:#fff}
+.help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.help-card{position:relative;padding:28px 25px 25px;border:1px solid #e3ebf2;border-radius:13px;background:#fff;min-height:255px}
+.help-card>span{position:absolute;right:22px;top:22px;color:#9aabba;font:800 10px var(--display)}
+.help-icon{width:43px;height:43px;border-radius:12px;background:#edf6fc;color:#168bd2;display:grid;place-items:center;font-size:22px;margin-bottom:24px}
+.help-card h3{font:800 16px var(--display);color:var(--navy);margin:0 0 10px}
+.help-card p{font-size:11px;line-height:1.85;color:#718397;margin:0 0 20px}
+.help-card a{font-size:10px;font-weight:800;color:#087fc4}
+.help-card a:hover{text-decoration:underline}
+.help-footer{margin-top:18px;padding:20px 24px;background:#0d2942;border-radius:12px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.help-footer div{display:grid;gap:5px}
+.help-footer div b{font:800 11px var(--display);letter-spacing:.08em}
+.help-footer div span{font-size:10px;color:#aebfcd}
+.help-footer>a{font:800 14px var(--display);color:#fff}
+.help-footer>a i{font-style:normal;color:#70c5ff;margin-left:10px}
+@media(max-width:760px){.inspiration-grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 190px}.inspiration-card.inspiration-main{grid-column:span 2;grid-row:auto}.help-grid{grid-template-columns:1fr}.help-card{min-height:0}.help-footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.inspiration-grid{grid-template-columns:1fr;grid-template-rows:240px 190px 190px}.inspiration-card.inspiration-main{grid-column:auto}.inspiration-copy{left:18px;bottom:18px}.help-footer>a{font-size:13px}}
