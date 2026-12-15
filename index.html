@@ -23,7 +23,7 @@
       <div class="header-actions">
         <button class="icon-btn search-toggle" aria-label="Qidiruv" id="searchFocus"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
         <button class="cart-button" id="openCart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span>Savat</span><b id="cartCount">0</b></button>
-        <button class="mobile-menu" id="mobileMenu" aria-label="Menyuni ochish">☰</button>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
@@ -78,7 +78,8 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Savat" aria-hidden="true"><div class="drawer-head"><div><span class="eyebrow dark">SIZNING TANLOVINGIZ</span><h2>Savat</h2></div><button class="close-drawer" id="closeCart" aria-label="Yopish">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-empty" id="cartEmpty"><span>🛒</span><strong>Savatingiz hozircha bo‘sh</strong><small>Mahsulot tanlang va savatga qo‘shing.</small></div><div class="cart-summary" id="cartSummary"><div><span>Jami</span><strong id="cartTotal">0 so‘m</strong></div><button class="btn btn-primary full" id="checkoutButton">Buyurtmani rasmiylashtirish <span>→</span></button><small>To‘lov va yetkazib berish telefon orqali kelishiladi.</small></div></aside>
 
   <div class="modal-backdrop" id="checkoutModal"><div class="checkout-modal"><button class="close-drawer modal-close" id="closeCheckout" aria-label="Yopish">×</button><div class="eyebrow dark"><span></span> BUYURTMA</div><h2>Ma’lumotlaringizni<br><em>qoldiring.</em></h2><p>Buyurtma tafsilotlarini do‘kon bilan telefon orqali tasdiqlaysiz.</p><form id="checkoutForm"><label>Ismingiz<input name="name" required placeholder="Ism Familiya"></label><label>Telefon raqamingiz<input name="phone" required type="tel" placeholder="+998 90 123 45 67"></label><label>Manzil (ixtiyoriy)<input name="address" placeholder="Tuman, ko‘cha, uy"></label><label>Izoh (ixtiyoriy)<textarea name="note" rows="3" placeholder="Buyurtma bo‘yicha qo‘shimcha izoh"></textarea></label><button class="btn btn-primary full" type="submit">Buyurtmani yuborish <span>→</span></button><small class="form-disclaimer">Demo versiya: buyurtma hozircha serverga yuborilmaydi.</small></form></div></div>
-  <div class="modal-backdrop detail-backdrop" id="productModal"><div class="product-modal" id="productModalContent" role="dialog" aria-modal="true" aria-label="Mahsulot tafsilotlari"></div></div>\n  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop detail-backdrop" id="productModal"><div class="product-modal" id="productModalContent" role="dialog" aria-modal="true" aria-label="Mahsulot tafsilotlari"></div></div>
+  <div class="toast" id="toast" role="status"></div>
   <script src="js/app.js"></script>
 </body>
 </html>
