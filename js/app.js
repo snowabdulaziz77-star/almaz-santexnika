@@ -16,11 +16,14 @@ function persistState(){try{localStorage.setItem("almasantexnika_cart",JSON.stri
 const $=s=>document.querySelector(s);
 const money=n=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
 function renderProducts(){
- let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&(state.priceRange==="all"||(state.priceRange==="500001"?p.price>500000:p.price<=Number(state.priceRange)))&&p.name.toLowerCase().includes(state.search.toLowerCase()));
+ let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&(state.priceRange==="all"||(state.priceRange==="500001"?p.price>500000:p.price<=Number(state.priceRange)))&&(p.name+" "+p.category+" "+(p.tag||"")).toLowerCase().includes(state.search.toLowerCase()));
  if(state.sort==="low")list.sort((a,b)=>a.price-b.price);
  if(state.sort==="high")list.sort((a,b)=>b.price-a.price);
  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"uz"));
- $("#resultCount").textContent=list.length+" ta mahsulot";
+ $("#resultCount").textContent=list.length+" ta mahsulot topildi";
+ const hasFilters=state.category!=="Barchasi"||state.search.trim()!==""||state.sort!=="featured"||state.priceRange!=="all"||state.favoritesOnly;
+ $("#resetCatalog").hidden=!hasFilters;
+ $("#clearSearch").hidden=!state.search;
  $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
  renderCompareBar();
  persistState();
@@ -75,6 +78,14 @@ document.addEventListener("click",e=>{const jump=e.target.closest("[data-jump-ca
 $("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;state.category=b.dataset.category;state.favoritesOnly=false;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x===b));$("#favoritesFilter").classList.remove("active");renderProducts()});
 $("#favoritesFilter").addEventListener("click",()=>{state.favoritesOnly=!state.favoritesOnly;state.category="Barchasi";document.querySelectorAll(".category-chip[data-category]").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"&&!state.favoritesOnly));$("#favoritesFilter").classList.toggle("active",state.favoritesOnly);renderProducts()});
 $("#searchInput").addEventListener("input",e=>{state.search=e.target.value;renderProducts()});
+$("#clearSearch").addEventListener("click",()=>{$("#searchInput").value="";state.search="";renderProducts();$("#searchInput").focus()});
+function resetCatalog(){
+ state.category="Barchasi";state.search="";state.sort="featured";state.priceRange="all";state.favoritesOnly=false;
+ $("#searchInput").value="";$("#sortSelect").value="featured";$("#priceFilter").value="all";
+ document.querySelectorAll(".category-chip[data-category]").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"));
+ $("#favoritesFilter").classList.remove("active");renderProducts();
+}
+$("#resetCatalog").addEventListener("click",resetCatalog);
 $("#sortSelect").addEventListener("change",e=>{state.sort=e.target.value;renderProducts()});
 $("#priceFilter").addEventListener("change",e=>{state.priceRange=e.target.value;renderProducts()});
 $("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#drawerBackdrop").addEventListener("click",closeCart);
