@@ -1,71 +1,112 @@
 /**
- * Cloudflare Worker: secure Telegram order notification endpoint.
- * Configure secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ORDER_API_SECRET.
- * Configure env.ALLOWED_ORIGIN with the exact storefront origin.
- *
- * This endpoint expects a trusted order backend to call it after validating
- * product IDs, current prices, stock and customer input. Do not call it
- * directly from an untrusted browser checkout.
+ * ALMAZ SANTEXNIKA order API — Cloudflare Worker.
+ * Bind a KV namespace as ORDERS; configure TELEGRAM_BOT_TOKEN,
+ * TELEGRAM_CHAT_ID as Worker secrets and ALLOWED_ORIGIN as a variable.
+ * NOTE: catalog values below are demo prices until owner confirms inventory.
  */
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8" }
-  });
+const CATALOG = {
+  1: { name: "Zamonaviy oshxona krani", price: 285000 },
+  2: { name: "Dush komplekti — Classic", price: 420000 },
+  3: { name: "Oq rangli rakvina", price: 560000 },
+  4: { name: "Suv quvuri to‘plami", price: 95000 },
+  5: { name: "Vanna uchun kran", price: 375000 },
+  6: { name: "Dush shlangi va aksessuar", price: 78000 },
+  7: { name: "Minimalist rakvina", price: 610000 },
+  8: { name: "Santexnika ulash moslamasi", price: 45000 }
+};
+const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), {
+  status, headers: { "content-type": "application/json; charset=utf-8", ...headers }
+});
+const clean = (value, max = 180) => String(value ?? "").replace(/[<>\u0000-\u001F]/g, " ").trim().slice(0, max);
+function corsHeaders(origin, allowed) {
+  return {
+    "Access-Control-Allow-Origin": origin === allowed ? origin : "null",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin"
+  };
 }
-
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowedOrigin = env.ALLOWED_ORIGIN || "";
-    const cors = {
-      "Access-Control-Allow-Origin": origin === allowedOrigin ? origin : "null",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
-      "Vary": "Origin"
+    const allowed = env.ALLOWED_ORIGIN || "";
+    const cors = corsHeaders(origin, allowed);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, cors);
+    if (!allowed || origin !== allowed) return json({ error: "Origin not allowed" }, 403, cors);
+    if (!env.ORDERS || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
+      return json({ error: "Server is not fully configured" }, 503, cors);
+    }
+
+    let input;
+    try { input = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
+    const customerName = clean(input?.customerName, 100);
+    const phone = clean(input?.phone, 32);
+    const address = clean(input?.address, 180);
+    const note = clean(input?.note, 300);
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (customerName.length < 2 || phoneDigits.length < 9 || phoneDigits.length > 15) {
+      return json({ error: "Ism yoki telefon raqami noto‘g‘ri." }, 400, cors);
+    }
+    if (!Array.isArray(input?.items) || input.items.length < 1 || input.items.length > 20) {
+      return json({ error: "Savat tarkibi noto‘g‘ri." }, 400, cors);
+    }
+
+    const items = [];
+    let total = 0;
+    for (const raw of input.items) {
+      const id = Number(raw?.id);
+      const quantity = Number(raw?.quantity);
+      const product = CATALOG[id];
+      if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+        return json({ error: "Mahsulot yoki miqdor noto‘g‘ri." }, 400, cors);
+      }
+      items.push({ id, name: product.name, price: product.price, quantity });
+      total += product.price * quantity;
+    }
+    if (!Number.isSafeInteger(total) || total <= 0) return json({ error: "Buyurtma summasi noto‘g‘ri." }, 400, cors);
+
+    const orderId = "ALM-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+    const order = {
+      orderId, status: "new", customerName, phone, address, note, items, total,
+      currency: "UZS", priceStatus: "DEMO — narxlar do‘kon bilan tasdiqlanadi",
+      createdAt: new Date().toISOString()
     };
 
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors });
-    }
-    if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
-    if (!allowedOrigin || origin !== allowedOrigin) return json({ error: "Origin not allowed" }, 403);
-
-    const auth = request.headers.get("Authorization") || "";
-    if (!env.ORDER_API_SECRET || auth !== `Bearer ${env.ORDER_API_SECRET}`) {
-      return json({ error: "Unauthorized" }, 401);
-    }
-    if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-      return json({ error: "Telegram secrets are not configured" }, 503);
+    try {
+      await env.ORDERS.put("order:" + orderId, JSON.stringify(order), { expirationTtl: 60 * 60 * 24 * 90 });
+    } catch {
+      return json({ error: "Buyurtmani saqlashda xatolik. Qayta urinib ko‘ring." }, 503, cors);
     }
 
-    let order;
-    try { order = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400); }
-    if (!order || typeof order.orderId !== "string" || !Array.isArray(order.items) || order.items.length === 0) {
-      return json({ error: "Invalid order payload" }, 400);
-    }
-
-    const safe = value => String(value ?? "").replace(/[<>]/g, "").slice(0, 300);
     const lines = [
       "🛒 ALMAZ SANTEXNIKA — yangi buyurtma",
-      `Buyurtma: ${safe(order.orderId)}`,
-      `Mijoz: ${safe(order.customerName)}`,
-      `Telefon: ${safe(order.phone)}`,
-      `Manzil: ${safe(order.address)}`,
+      "Buyurtma: " + orderId,
+      "Mijoz: " + customerName,
+      "Telefon: " + phone,
+      "Manzil: " + (address || "Ko‘rsatilmagan"),
+      note ? "Izoh: " + note : "",
       "",
-      ...order.items.slice(0, 30).map(item =>
-        `• ${safe(item.name)} × ${Math.max(1, Math.min(99, Number(item.quantity) || 1))}`
-      ),
+      ...items.map(item => "• " + item.name + " × " + item.quantity + " — " + new Intl.NumberFormat("uz-UZ").format(item.price * item.quantity) + " so‘m"),
       "",
-      `Jami: ${safe(order.total)} so'm`
-    ];
-
-    const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join("\n") })
-    });
-    if (!response.ok) return json({ error: "Telegram delivery failed" }, 502);
-    return json({ ok: true });
+      "Jami (namuna): " + new Intl.NumberFormat("uz-UZ").format(total) + " so‘m",
+      "Eslatma: narxlar va mavjudlikni mijoz bilan tasdiqlang."
+    ].filter(Boolean);
+    try {
+      const telegram = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendMessage", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: lines.join("\n") })
+      });
+      const result = await telegram.json().catch(() => ({}));
+      if (!telegram.ok || !result.ok) {
+        await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "failed" }), { expirationTtl: 60 * 60 * 24 * 90 });
+        return json({ error: "Buyurtma saqlandi, ammo Telegram xabari yuborilmadi. Do‘kon bilan bog‘laning.", orderId }, 502, cors);
+      }
+      await env.ORDERS.put("order:" + orderId, JSON.stringify({ ...order, notificationStatus: "sent" }), { expirationTtl: 60 * 60 * 24 * 90 });
+    } catch {
+      return json({ error: "Buyurtma saqlandi, ammo Telegram bilan aloqa amalga oshmadi.", orderId }, 502, cors);
+    }
+    return json({ ok: true, orderId, message: "Buyurtma qabul qilindi. Do‘kon narx va mavjudlikni tasdiqlaydi." }, 201, cors);
   }
 };
