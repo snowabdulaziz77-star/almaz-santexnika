@@ -11,12 +11,12 @@ const products=[
 function readSaved(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 const savedCart=readSaved("almasantexnika_cart",[]);
 const savedFavorites=readSaved("almasantexnika_favorites",[]);
-const state={category:"Barchasi",search:"",sort:"featured",favoritesOnly:false,cart:Array.isArray(savedCart)?savedCart.map(x=>{const p=products.find(p=>p.id===x.id);return p?{...p,qty:Math.max(1,Number(x.qty)||1)}:null}).filter(Boolean):[],favorites:new Set(Array.isArray(savedFavorites)?savedFavorites:[])};
+const state={category:"Barchasi",search:"",sort:"featured",priceRange:"all",favoritesOnly:false,cart:Array.isArray(savedCart)?savedCart.map(x=>{const p=products.find(p=>p.id===x.id);return p?{...p,qty:Math.max(1,Number(x.qty)||1)}:null}).filter(Boolean):[],favorites:new Set(Array.isArray(savedFavorites)?savedFavorites:[])};
 function persistState(){try{localStorage.setItem("almasantexnika_cart",JSON.stringify(state.cart.map(({id,qty})=>({id,qty}))));localStorage.setItem("almasantexnika_favorites",JSON.stringify([...state.favorites]))}catch{}}
 const $=s=>document.querySelector(s);
 const money=n=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
 function renderProducts(){
- let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&p.name.toLowerCase().includes(state.search.toLowerCase()));
+ let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&(state.priceRange==="all"||(state.priceRange==="500001"?p.price>500000:p.price<=Number(state.priceRange)))&&p.name.toLowerCase().includes(state.search.toLowerCase()));
  if(state.sort==="low")list.sort((a,b)=>a.price-b.price);
  if(state.sort==="high")list.sort((a,b)=>b.price-a.price);
  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"uz"));
@@ -46,7 +46,7 @@ function toast(message){const el=$("#toast");el.textContent=message;el.classList
 function openCart(){ $("#cartDrawer").classList.add("open");$("#drawerBackdrop").classList.add("show");$("#cartDrawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
 function closeCart(){ $("#cartDrawer").classList.remove("open");$("#drawerBackdrop").classList.remove("show");$("#cartDrawer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 $("#productGrid").addEventListener("click",e=>{
- if(e.target.closest("[data-reset-catalog]")){state.category="Barchasi";state.search="";state.sort="featured";state.favoritesOnly=false;$("#searchInput").value="";$("#sortSelect").value="featured";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"));$("#favoritesFilter").classList.remove("active");renderProducts();return;}
+ if(e.target.closest("[data-reset-catalog]")){state.category="Barchasi";state.search="";state.sort="featured";state.priceRange="all";state.favoritesOnly=false;$("#searchInput").value="";$("#sortSelect").value="featured";$("#priceFilter").value="all";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"));$("#favoritesFilter").classList.remove("active");renderProducts();return;}
  const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-favorite]"),details=e.target.closest("[data-details]");
  if(add){const p=products.find(x=>x.id===Number(add.dataset.add));const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();toast("Mahsulot savatga qo‘shildi")}
  if(fav){const id=Number(fav.dataset.favorite);state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);renderProducts();toast("Sevimlilar ro‘yxati yangilandi")}
@@ -57,6 +57,7 @@ $("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-
 $("#favoritesFilter").addEventListener("click",()=>{state.favoritesOnly=!state.favoritesOnly;state.category="Barchasi";document.querySelectorAll(".category-chip[data-category]").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"&&!state.favoritesOnly));$("#favoritesFilter").classList.toggle("active",state.favoritesOnly);renderProducts()});
 $("#searchInput").addEventListener("input",e=>{state.search=e.target.value;renderProducts()});
 $("#sortSelect").addEventListener("change",e=>{state.sort=e.target.value;renderProducts()});
+$("#priceFilter").addEventListener("change",e=>{state.priceRange=e.target.value;renderProducts()});
 $("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#drawerBackdrop").addEventListener("click",closeCart);
 $("#searchFocus").addEventListener("click",()=>{$("#searchInput").focus();$("#catalog").scrollIntoView({behavior:"smooth"})});
 $("#mobileMenu").addEventListener("click",()=>{const nav=$(".main-nav");const open=nav.classList.toggle("open");$("#mobileMenu").setAttribute("aria-expanded",String(open));$("#mobileMenu").setAttribute("aria-label",open?"Menyuni yopish":"Menyuni ochish");});
