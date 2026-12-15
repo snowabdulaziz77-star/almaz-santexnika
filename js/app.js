@@ -1,0 +1,57 @@
+const products=[
+{id:1,name:"Zamonaviy oshxona krani",category:"Kranlar",price:285000,tag:"Ommabop",image:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Dush komplekti — Classic",category:"Dush tizimlari",price:420000,tag:"Tanlov",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Oq rangli rakvina",category:"Rakvina",price:560000,tag:"",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Suv quvuri to‘plami",category:"Quvurlar",price:95000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Vanna uchun kran",category:"Kranlar",price:375000,tag:"Yangi",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"Dush shlangi va aksessuar",category:"Aksessuarlar",price:78000,tag:"",image:"https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=700&q=80"},
+{id:7,name:"Minimalist rakvina",category:"Rakvina",price:610000,tag:"",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80"},
+{id:8,name:"Santexnika ulash moslamasi",category:"Aksessuarlar",price:45000,tag:"",image:"https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=80"}
+];
+const state={category:"Barchasi",search:"",sort:"featured",cart:[],favorites:new Set()};
+const $=s=>document.querySelector(s);
+const money=n=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
+function renderProducts(){
+ let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&p.name.toLowerCase().includes(state.search.toLowerCase()));
+ if(state.sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(state.sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"uz"));
+ $("#resultCount").textContent=list.length+" ta mahsulot";
+ $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div></div></article>`).join(""):'<div class="empty-results">Bu so‘rov bo‘yicha mahsulot topilmadi. Boshqa nom bilan qidirib ko‘ring.</div>';
+}
+function renderCart(){
+ const count=state.cart.reduce((s,x)=>s+x.qty,0),total=state.cart.reduce((s,x)=>s+x.qty*x.price,0);
+ $("#cartCount").textContent=count;$("#cartTotal").textContent=money(total);
+ $("#cartItems").innerHTML=state.cart.map(x=>`<div class="cart-row"><img src="${x.image}" alt=""><div><strong>${x.name}</strong><small>${money(x.price)}</small><div class="qty-control"><button data-qty="-1" data-id="${x.id}">−</button><span>${x.qty}</span><button data-qty="1" data-id="${x.id}">+</button></div></div><span class="line-price">${money(x.price*x.qty)}</span></div>`).join("");
+ $("#cartEmpty").style.display=count?"none":"flex";$("#cartSummary").style.display=count?"block":"none";
+}
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
+function openCart(){ $("#cartDrawer").classList.add("open");$("#drawerBackdrop").classList.add("show");$("#cartDrawer").setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}
+function closeCart(){ $("#cartDrawer").classList.remove("open");$("#drawerBackdrop").classList.remove("show");$("#cartDrawer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+$("#productGrid").addEventListener("click",e=>{
+ const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-favorite]");
+ if(add){const p=products.find(x=>x.id===Number(add.dataset.add));const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();toast("Mahsulot savatga qo‘shildi")}
+ if(fav){const id=Number(fav.dataset.favorite);state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);renderProducts();toast("Sevimlilar ro‘yxati yangilandi")}
+});
+$("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const item=state.cart.find(x=>x.id===Number(b.dataset.id));item.qty+=Number(b.dataset.qty);if(item.qty<=0)state.cart=state.cart.filter(x=>x.id!==item.id);renderCart()});
+$("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;state.category=b.dataset.category;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
+$("#searchInput").addEventListener("input",e=>{state.search=e.target.value;renderProducts()});
+$("#sortSelect").addEventListener("change",e=>{state.sort=e.target.value;renderProducts()});
+$("#openCart").addEventListener("click",openCart);$("#closeCart").addEventListener("click",closeCart);$("#drawerBackdrop").addEventListener("click",closeCart);
+$("#searchFocus").addEventListener("click",()=>{$("#searchInput").focus();$("#catalog").scrollIntoView({behavior:"smooth"})});
+$("#mobileMenu").addEventListener("click",()=>$(".main-nav").classList.toggle("open"));
+document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>$(".main-nav").classList.remove("open")));
+$("#checkoutButton").addEventListener("click",()=>{if(!state.cart.length)return;$("#checkoutModal").classList.add("show")});
+function closeCheckout(){$("#checkoutModal").classList.remove("show")}
+$("#closeCheckout").addEventListener("click",closeCheckout);
+$("#checkoutModal").addEventListener("click",e=>{if(e.target===$("#checkoutModal"))closeCheckout()});
+$("#checkoutForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+ const order={customer:data,items:state.cart.map(({id,name,price,qty})=>({id,name,price,qty})),total:state.cart.reduce((s,x)=>s+x.price*x.qty,0),createdAt:new Date().toISOString()};
+ console.info("ALMAZ SANTEXNIKA — demo order (not sent to a server):",order);
+ closeCheckout();closeCart();state.cart=[];renderCart();e.currentTarget.reset();
+ toast("Rahmat! Bu demo buyurtma serverga yuborilmadi.");
+});
+$("#year").textContent=new Date().getFullYear();
+renderProducts();renderCart();
