@@ -149,3 +149,8 @@ footer{background:#071726;color:#cbd8e2}.footer-main{display:grid;grid-template-
  .product-price{font-size:12px}
  .product-details-btn,.compare-btn{font-size:9px;padding:8px 5px}
 }
+
+/* Katalog kategoriyalari ko‘paytirilganda qulay joylashuv */
+.category-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.category-chip{white-space:nowrap}
+@media(max-width:600px){.category-row{gap:7px}.category-chip{font-size:10px;padding:9px 11px}}
