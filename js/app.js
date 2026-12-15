@@ -11,7 +11,7 @@ const products=[
 function readSaved(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
 const savedCart=readSaved("almasantexnika_cart",[]);
 const savedFavorites=readSaved("almasantexnika_favorites",[]);
-const state={category:"Barchasi",search:"",sort:"featured",priceRange:"all",favoritesOnly:false,cart:Array.isArray(savedCart)?savedCart.map(x=>{const p=products.find(p=>p.id===x.id);return p?{...p,qty:Math.max(1,Number(x.qty)||1)}:null}).filter(Boolean):[],favorites:new Set(Array.isArray(savedFavorites)?savedFavorites:[])};
+const state={category:"Barchasi",search:"",sort:"featured",priceRange:"all",favoritesOnly:false,cart:Array.isArray(savedCart)?savedCart.map(x=>{const p=products.find(p=>p.id===x.id);return p?{...p,qty:Math.max(1,Number(x.qty)||1)}:null}).filter(Boolean):[],favorites:new Set(Array.isArray(savedFavorites)?savedFavorites:[]),compare:new Set()};
 function persistState(){try{localStorage.setItem("almasantexnika_cart",JSON.stringify(state.cart.map(({id,qty})=>({id,qty}))));localStorage.setItem("almasantexnika_favorites",JSON.stringify([...state.favorites]))}catch{}}
 const $=s=>document.querySelector(s);
 const money=n=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
@@ -21,8 +21,25 @@ function renderProducts(){
  if(state.sort==="high")list.sort((a,b)=>b.price-a.price);
  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"uz"));
  $("#resultCount").textContent=list.length+" ta mahsulot";
- $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
+ $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
+ renderCompareBar();
  persistState();
+}
+function renderCompareBar(){
+ let bar=$("#compareBar");
+ if(!bar)return;
+ const chosen=[...state.compare].map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ bar.classList.toggle("visible",chosen.length>0);
+ $("#compareCount").textContent=chosen.length+" / 3";
+ $("#compareNames").textContent=chosen.length?chosen.map(p=>p.name).join(" · "):"Taqqoslash uchun mahsulot tanlang";
+ $("#compareOpen").disabled=chosen.length<2;
+}
+function showComparison(){
+ const chosen=[...state.compare].map(id=>products.find(p=>p.id===id)).filter(Boolean);
+ if(chosen.length<2)return;
+ $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><div class="comparison-content"><span class="eyebrow dark">MAHSULOTLAR TAQQOSLANISHI</span><h2>Tanlovingizni solishtiring</h2><div class="comparison-table"><div class="comparison-label">Mahsulot</div>${chosen.map(p=>`<div class="comparison-product"><img src="${p.image}" alt="${p.name}"><strong>${p.name}</strong></div>`).join("")}<div class="comparison-label">Kategoriya</div>${chosen.map(p=>`<div>${p.category}</div>`).join("")}<div class="comparison-label">Namuna narx</div>${chosen.map(p=>`<div class="comparison-price">${money(p.price)}</div>`).join("")}</div><p class="comparison-disclaimer">Narxlar namuna sifatida ko‘rsatilgan. Haqiqiy narx va mavjudlikni do‘kon bilan aniqlashtiring.</p></div>`;
+ $("#productModal").classList.add("show");
+ $("#closeProductModal").addEventListener("click",closeProduct);
 }
 function renderCart(){
  const count=state.cart.reduce((s,x)=>s+x.qty,0),total=state.cart.reduce((s,x)=>s+x.qty*x.price,0);
@@ -47,10 +64,11 @@ function openCart(){ $("#cartDrawer").classList.add("open");$("#drawerBackdrop")
 function closeCart(){ $("#cartDrawer").classList.remove("open");$("#drawerBackdrop").classList.remove("show");$("#cartDrawer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 $("#productGrid").addEventListener("click",e=>{
  if(e.target.closest("[data-reset-catalog]")){state.category="Barchasi";state.search="";state.sort="featured";state.priceRange="all";state.favoritesOnly=false;$("#searchInput").value="";$("#sortSelect").value="featured";$("#priceFilter").value="all";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"));$("#favoritesFilter").classList.remove("active");renderProducts();return;}
- const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-favorite]"),details=e.target.closest("[data-details]");
+ const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-favorite]"),details=e.target.closest("[data-details]"),compare=e.target.closest("[data-compare]");
  if(add){const p=products.find(x=>x.id===Number(add.dataset.add));const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();toast("Mahsulot savatga qo‘shildi")}
  if(fav){const id=Number(fav.dataset.favorite);state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);renderProducts();toast("Sevimlilar ro‘yxati yangilandi")}
  if(details){const p=products.find(x=>x.id===Number(details.dataset.details));showProduct(p)}
+ if(compare){const id=Number(compare.dataset.compare);if(state.compare.has(id)){state.compare.delete(id)}else if(state.compare.size>=3){toast("Bir vaqtning o‘zida 3 tagacha mahsulotni solishtirish mumkin.");return}else{state.compare.add(id)}renderProducts();toast(state.compare.has(id)?"Taqqoslash ro‘yxatiga qo‘shildi":"Taqqoslashdan olib tashlandi")}
 });
 $("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const item=state.cart.find(x=>x.id===Number(b.dataset.id));item.qty+=Number(b.dataset.qty);if(item.qty<=0)state.cart=state.cart.filter(x=>x.id!==item.id);renderCart()});
 $("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;state.category=b.dataset.category;state.favoritesOnly=false;document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x===b));$("#favoritesFilter").classList.remove("active");renderProducts()});
@@ -80,5 +98,7 @@ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 const backToTop=$("#backToTop");
 window.addEventListener("scroll",()=>backToTop.classList.toggle("visible",window.scrollY>500),{passive:true});
 backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+$("#compareOpen").addEventListener("click",showComparison);
+$("#compareClear").addEventListener("click",()=>{state.compare.clear();renderProducts()});
 $("#year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
