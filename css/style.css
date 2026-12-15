@@ -167,3 +167,9 @@ footer{background:#081a2c}
 .back-to-top:hover{background:#168de0;transform:translateY(-3px)}
 @media(max-width:680px){.back-to-top{right:15px;bottom:15px;width:42px;height:42px;border-radius:12px}.empty-results{padding:34px 18px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+
+
+/* Price filter controls */
+.catalog-selects{display:flex;gap:10px;align-items:center}
+.catalog-selects select{min-width:165px}
+@media(max-width:680px){.catalog-toolbar{flex-wrap:wrap}.catalog-toolbar .search-box{max-width:none;flex-basis:100%}.catalog-selects{width:100%;display:grid;grid-template-columns:1fr 1fr}.catalog-selects select{min-width:0;width:100%;padding-left:10px;padding-right:25px;font-size:10px}}
