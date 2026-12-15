@@ -55,3 +55,21 @@ footer{background:#071726;color:#cbd8e2}.footer-main{display:grid;grid-template-
 .reset-catalog:hover{background:#e8f5fc;border-color:#9acdea}
 .catalog-meta{gap:12px}
 @media(max-width:700px){.search-box kbd{font-size:7px;padding:4px}.catalog-result-group{gap:8px}.reset-catalog{font-size:8px;padding:6px 8px}}
+
+/* Expanded catalog and practical selection guide */
+.guide-section{background:#fff}
+.guide-heading{margin-bottom:42px}
+.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide-card{position:relative;min-height:285px;padding:27px 23px 23px;border:1px solid #e4edf4;border-radius:14px;background:linear-gradient(155deg,#fff,#f7fafc);transition:transform .25s,border-color .25s,box-shadow .25s}
+.guide-card:hover{transform:translateY(-5px);border-color:#b9d9ee;box-shadow:0 18px 38px #0b29400d}
+.guide-number{position:absolute;right:20px;top:20px;font:800 10px var(--display);color:#9aabba}
+.guide-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:12px;background:#eaf5fc;color:#168bd2;font-size:24px;margin-bottom:27px}
+.guide-card h3{margin:0 0 11px;font:800 16px var(--display);letter-spacing:-.035em;color:var(--navy)}
+.guide-card p{margin:0;color:#718397;font-size:11px;line-height:1.9}
+.guide-card small{display:block;margin-top:20px;color:#168bd2;font-size:8px;font-weight:800;letter-spacing:.09em}
+.guide-callout{margin-top:18px;padding:22px 26px;border-radius:12px;background:#0d2942;color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+.guide-callout>span{font-size:9px;font-weight:800;letter-spacing:.12em;color:#70c5ff}
+.guide-callout p{margin:0;color:#c1d0dc;font-size:11px;line-height:1.7}
+.guide-callout a{white-space:nowrap;color:#fff;font-size:10px;font-weight:800}
+@media(max-width:950px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.guide-grid{grid-template-columns:1fr}.guide-card{min-height:0;padding:22px}.guide-icon{margin-bottom:18px}.guide-callout{grid-template-columns:1fr;gap:10px;padding:20px}.guide-callout a{margin-top:5px}}
