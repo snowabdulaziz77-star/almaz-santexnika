@@ -1,4 +1,4 @@
-const products=[
+let products=[
 {id:1,name:"Zamonaviy oshxona krani",category:"Kranlar",price:285000,tag:"",image:"https://www.creavit.com.tr/media/zoweqwzi/lu1500.jpg"},
 {id:2,name:"Dush komplekti — Classic",category:"Dush tizimlari",price:420000,tag:"",image:"https://www.aguacanada.com/cdn/shop/files/VIANCA_grande.jpg?v=1755185339"},
 {id:3,name:"Oq rangli rakvina",category:"Rakvina",price:560000,tag:"",image:"https://image.made-in-china.com/2f0j00UJzVIDRdnyue/Bathroom-Sink-Ceramic-Wash-Basin-China-Manufacturer-Art-Basin-White-Sanitary-Ware.jpg"},
@@ -83,17 +83,17 @@ const savedFavorites=readSaved("almasantexnika_favorites",[]);
 const state={category:"Barchasi",search:"",sort:"featured",priceRange:"all",favoritesOnly:false,cart:Array.isArray(savedCart)?savedCart.map(x=>{const p=products.find(p=>p.id===x.id);return p?{...p,qty:Math.max(1,Number(x.qty)||1)}:null}).filter(Boolean):[],favorites:new Set(Array.isArray(savedFavorites)?savedFavorites:[]),compare:new Set()};
 function persistState(){try{localStorage.setItem("almasantexnika_cart",JSON.stringify(state.cart.map(({id,qty})=>({id,qty}))));localStorage.setItem("almasantexnika_favorites",JSON.stringify([...state.favorites]))}catch{}}
 const $=s=>document.querySelector(s);
-const money=n=>new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
+const money=n=>n==null?"Narxni aniqlash":new Intl.NumberFormat("uz-UZ").format(n)+" so‘m";
 function renderProducts(){
- let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&(state.priceRange==="all"||(state.priceRange==="500001"?p.price>500000:p.price<=Number(state.priceRange)))&&(p.name+" "+p.category+" "+(p.tag||"")).toLowerCase().includes(state.search.toLowerCase()));
- if(state.sort==="low")list.sort((a,b)=>a.price-b.price);
- if(state.sort==="high")list.sort((a,b)=>b.price-a.price);
+ let list=products.filter(p=>(state.category==="Barchasi"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id))&&(state.priceRange==="all"||(p.price==null||(state.priceRange==="500001"?p.price>500000:p.price<=Number(state.priceRange))))&&(p.name+" "+p.category+" "+(p.tag||"")+" "+(p.code||"")+" "+(p.size||"")).toLowerCase().includes(state.search.toLowerCase()));
+ if(state.sort==="low")list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));
+ if(state.sort==="high")list.sort((a,b)=>(b.price??-1)-(a.price??-1));
  if(state.sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"uz"));
  $("#resultCount").textContent=list.length+" ta mahsulot topildi";
  const hasFilters=state.category!=="Barchasi"||state.search.trim()!==""||state.sort!=="featured"||state.priceRange!=="all"||state.favoritesOnly;
  $("#resetCatalog").hidden=!hasFilters;
  $("#clearSearch").hidden=!state.search;
- $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag||p.category}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>Namuna narx</small></div><button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button></div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
+ $("#productGrid").innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image-wrap"><img class="product-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.source==="WaterPRO"?"WaterPRO katalogi":(p.tag||p.category)}</span><button class="favorite-btn ${state.favorites.has(p.id)?"active":""}" data-favorite="${p.id}" aria-label="Sevimlilarga qo‘shish">${state.favorites.has(p.id)?"♥":"♡"}</button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><div class="product-price">${money(p.price)}<small>${p.source==="WaterPRO"?"Narx va mavjudlik tekshirilmoqda":"Namuna narx"}</small></div>${p.source==="WaterPRO"?`<button class="add-btn" data-inquire="${p.id}" aria-label="Narxni so‘rash">↗</button>`:`<button class="add-btn" data-add="${p.id}" aria-label="Savatga qo‘shish">+</button>`}</div><button class="product-details-btn" data-details="${p.id}" type="button">Mahsulot haqida batafsil</button><button class="compare-btn ${state.compare.has(p.id)?"active":""}" data-compare="${p.id}" type="button" aria-pressed="${state.compare.has(p.id)}">${state.compare.has(p.id)?"✓ Taqqoslashda":"⇄ Taqqoslash"}</button></div></article>`).join(""):'<div class="empty-results"><strong>Hozircha mahsulot topilmadi</strong><p>Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalab, barcha mahsulotlarni ko‘ring.</p><button class="btn btn-primary" type="button" data-reset-catalog>Filtrlarni tozalash <span>↻</span></button></div>';
  renderCompareBar();
  persistState();
 }
@@ -122,11 +122,19 @@ function renderCart(){
 }
 function showProduct(p){
  if(!p)return;
- $("#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><img class="product-modal-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}"><div class="product-modal-copy"><span class="product-category">${p.category}</span><h2>${p.name}</h2><p>Ushbu mahsulot bo‘yicha batafsil ma’lumot, mavjudligi va yakuniy narxni do‘konimiz bilan buyurtmani tasdiqlash vaqtida aniqlashtiring.</p><div class="product-modal-price">${money(p.price)} <small>Namuna narx</small></div><div class="product-specs"><div><span>Kategoriya</span><b>${p.category}</b></div><div><span>Material</span><b>Do‘kondan aniqlashtiring</b></div><div><span>O‘lcham va rang</span><b>Do‘kondan aniqlashtiring</b></div><div><span>Komplekt va kafolat</span><b>Do‘kondan aniqlashtiring</b></div></div><div class="product-modal-actions"><button class="btn btn-primary" id="detailAdd" data-id="${p.id}">Savatga qo‘shish <span>＋</span></button><button class="btn" id="detailFavorite" data-id="${p.id}" style="background:#edf5fa;color:#173958">♡ Sevimlilarga</button></div></div>`;
- $("#productModal").classList.add("show");
- $("#closeProductModal").addEventListener("click",closeProduct);
- $("#detailAdd").addEventListener("click",()=>{const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();closeProduct();toast("Mahsulot savatga qo‘shildi")});
- $("#detailFavorite").addEventListener("click",()=>{state.favorites.has(p.id)?state.favorites.delete(p.id):state.favorites.add(p.id);renderProducts();closeProduct();toast("Sevimlilar ro‘yxati yangilandi")});
+ if(p.source==="WaterPRO"){
+  const sourcePrice=p.sourcePrice?String(p.sourcePrice)+" (valyutasi aniqlashtirilmagan)":"Katalogda ko‘rsatilmagan";
+  const message=encodeURIComponent("Assalomu alaykum! WaterPRO mahsuloti bo‘yicha ma’lumot kerak. Kod: "+p.code+"; "+p.name+"; o‘lcham: "+(p.size||"ko‘rsatilmagan"));
+  $( "#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><img class="product-modal-image" src="${p.image}" alt="WaterPRO katalog rasmi"><div class="product-modal-copy"><span class="product-category">${p.category}</span><h2>${p.name}</h2><p>Bu mahsulot WaterPRO yetkazib beruvchi katalogidan olindi. ALMAZ do‘konida mavjudligi, yakuniy narxi va rasmi hali tasdiqlanmagan.</p><div class="product-modal-price">Narxni aniqlashtiring <small>Yetkazib beruvchi katalogidagi narx: ${sourcePrice}</small></div><div class="product-specs"><div><span>Mahsulot kodi</span><b>${p.code}</b></div><div><span>O‘lcham</span><b>${p.size||"Ko‘rsatilmagan"}</b></div><div><span>Qadoq / miqdor</span><b>${p.package||"Ko‘rsatilmagan"}</b></div><div><span>O‘lchov birligi</span><b>${p.unit||"Aniqlashtiriladi"}</b></div><div><span>Manba sahifa</span><b>${p.sourcePage||"—"}</b></div><div><span>Do‘kondagi qoldiq</span><b>Hali tekshirilmagan</b></div></div><div class="product-modal-actions"><a class="btn btn-primary" href="https://t.me/DoniyorAhmedov?text=${message}" target="_blank" rel="noopener">Telegram orqali so‘rash <span>↗</span></a></div></div>`;
+  $( "#productModal").classList.add("show");
+  $( "#closeProductModal").addEventListener("click",closeProduct);
+  return;
+ }
+ $( "#productModalContent").innerHTML=`<button class="close-drawer product-modal-close" id="closeProductModal" aria-label="Yopish">×</button><img class="product-modal-image" data-product-image="${p.id}" src="${p.image}" alt="${p.name}"><div class="product-modal-copy"><span class="product-category">${p.category}</span><h2>${p.name}</h2><p>Ushbu mahsulot bo‘yicha batafsil ma’lumot, mavjudligi va yakuniy narxni do‘konimiz bilan buyurtmani tasdiqlash vaqtida aniqlashtiring.</p><div class="product-modal-price">${money(p.price)} <small>Namuna narx</small></div><div class="product-specs"><div><span>Kategoriya</span><b>${p.category}</b></div><div><span>Material</span><b>Do‘kondan aniqlashtiring</b></div><div><span>O‘lcham va rang</span><b>Do‘kondan aniqlashtiring</b></div><div><span>Komplekt va kafolat</span><b>Do‘kondan aniqlashtiring</b></div></div><div class="product-modal-actions"><button class="btn btn-primary" id="detailAdd" data-id="${p.id}">Savatga qo‘shish <span>＋</span></button><button class="btn" id="detailFavorite" data-id="${p.id}" style="background:#edf5fa;color:#173958">♡ Sevimlilarga</button></div></div>`;
+ $( "#productModal").classList.add("show");
+ $( "#closeProductModal").addEventListener("click",closeProduct);
+ $( "#detailAdd").addEventListener("click",()=>{const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();closeProduct();toast("Mahsulot savatga qo‘shildi")});
+ $( "#detailFavorite").addEventListener("click",()=>{state.favorites.has(p.id)?state.favorites.delete(p.id):state.favorites.add(p.id);renderProducts();closeProduct();toast("Sevimlilar ro‘yxati yangilandi")});
 }
 function closeProduct(){$("#productModal").classList.remove("show")}
 $("#productModal").addEventListener("click",e=>{if(e.target===$("#productModal"))closeProduct()});
@@ -136,7 +144,8 @@ function openCart(){ $("#cartDrawer").classList.add("open");$("#drawerBackdrop")
 function closeCart(){ $("#cartDrawer").classList.remove("open");$("#drawerBackdrop").classList.remove("show");$("#cartDrawer").setAttribute("aria-hidden","true");document.body.style.overflow=""}
 $("#productGrid").addEventListener("click",e=>{
  if(e.target.closest("[data-reset-catalog]")){state.category="Barchasi";state.search="";state.sort="featured";state.priceRange="all";state.favoritesOnly=false;$("#searchInput").value="";$("#sortSelect").value="featured";$("#priceFilter").value="all";document.querySelectorAll(".category-chip").forEach(x=>x.classList.toggle("active",x.dataset.category==="Barchasi"));$("#favoritesFilter").classList.remove("active");renderProducts();return;}
- const add=e.target.closest("[data-add]"),fav=e.target.closest("[data-favorite]"),details=e.target.closest("[data-details]"),compare=e.target.closest("[data-compare]");
+ const add=e.target.closest("[data-add]"),inquire=e.target.closest("[data-inquire]"),fav=e.target.closest("[data-favorite]"),details=e.target.closest("[data-details]"),compare=e.target.closest("[data-compare]");
+ if(inquire){const p=products.find(x=>x.id===Number(inquire.dataset.inquire));if(p){const message=encodeURIComponent("Assalomu alaykum! WaterPRO mahsuloti bo‘yicha ma’lumot kerak. Kod: "+p.code+"; "+p.name+"; o‘lcham: "+(p.size||"ko‘rsatilmagan"));window.open("https://t.me/DoniyorAhmedov?text="+message,"_blank","noopener");}}
  if(add){const p=products.find(x=>x.id===Number(add.dataset.add));const found=state.cart.find(x=>x.id===p.id);found?found.qty++:state.cart.push({...p,qty:1});renderCart();toast("Mahsulot savatga qo‘shildi")}
  if(fav){const id=Number(fav.dataset.favorite);state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);renderProducts();toast("Sevimlilar ro‘yxati yangilandi")}
  if(details){const p=products.find(x=>x.id===Number(details.dataset.details));showProduct(p)}
@@ -228,3 +237,21 @@ document.addEventListener("error",e=>{
    img.parentElement?.classList.add("image-fallback");
  }
 },true);
+
+// WaterPRO yetkazib beruvchi katalogi: narx va ombor qoldig‘i tasdiqlanmaguncha savatga sotuv narxi sifatida kiritilmaydi.
+(async function loadWaterProCatalog(){
+ try{
+  const response=await fetch("data/waterpro-catalog.json");
+  if(!response.ok)throw new Error("Katalog fayli yuklanmadi");
+  const rows=await response.json();
+  const known=new Set(products.map(p=>String(p.code||"")));
+  const incoming=rows.filter(x=>x.code&&!known.has(String(x.code))).map(x=>({...x,tag:"WaterPRO",price:null,stock:null}));
+  products=[...products,...incoming];
+  const categories=[...new Set(incoming.map(p=>p.category))];
+  const favorites=$("#favoritesFilter");
+  categories.forEach(category=>{if(!document.querySelector('[data-category="'+CSS.escape(category)+'"]')){const button=document.createElement("button");button.className="category-chip";button.dataset.category=category;button.textContent=category;$("#categoryList").insertBefore(button,favorites);}});
+  renderProducts();
+  const note=document.querySelector(".demo-note");
+  if(note)note.textContent="WaterPRO katalogi qo‘shildi. Yetkazib beruvchi narxlari, rasmlar va do‘kondagi qoldiq tasdiqlanmaguncha vaqtinchalik ma’lumot hisoblanadi.";
+ }catch(error){console.warn("WaterPRO katalogi:",error);}
+})();
